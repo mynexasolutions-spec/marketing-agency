@@ -1,0 +1,624 @@
+:root {
+  --at-ff-body: var(--font-dm-sans), 'DM Sans', sans-serif;
+  --at-ff-heading: var(--font-dm-sans), 'DM Sans', sans-serif;
+  --bs-body-font-family: var(--font-dm-sans), 'DM Sans', sans-serif;
+}
+
+/* Smooth anchor scrolling */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--at-ff-body);
+}
+
+body {
+  font-family: var(--at-ff-body);
+}
+
+/* Search results panel inside search overlay */
+.at-search-results {
+  margin-top: 24px;
+  max-height: 260px;
+  overflow-y: auto;
+  border-top: 1px solid var(--at-neutral-100);
+  padding-top: 16px;
+}
+
+.at-search-result-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  color: var(--at-neutral-900);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.at-search-result-item:hover {
+  background-color: var(--at-neutral-50);
+  transform: translateX(4px);
+}
+
+/* Modal overlay for interactive case studies, articles, team bio, growth audit, and legal info */
+.orisa-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background-color: rgba(15, 15, 15, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.orisa-modal-panel {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: 20px;
+  background-color: var(--at-neutral-0);
+  color: var(--at-neutral-900);
+  border: 1px solid var(--at-neutral-100);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+  padding: 32px;
+}
+
+.orisa-modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid var(--at-neutral-100);
+  background-color: var(--at-neutral-50);
+  color: var(--at-neutral-900);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.orisa-modal-close:hover {
+  background-color: var(--at-theme-primary);
+  border-color: var(--at-theme-primary);
+  color: #ffffff;
+}
+
+/* Ensure button resets don't break unstyled icon/action buttons */
+button.at-unstyled-btn {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+/* Odometer spacing, baseline alignment, and responsive sizing across all sections */
+.odometer-metric {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  line-height: 1;
+  gap: 0;
+}
+
+.odometer-affix {
+  display: inline-block;
+  vertical-align: baseline;
+  line-height: 1;
+}
+
+.odometer,
+.odometer.odometer-auto-theme,
+.odometer.odometer-theme-default {
+  display: inline-flex !important;
+  align-items: baseline;
+  vertical-align: baseline !important;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.odometer .odometer-inside {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+}
+
+.odometer.odometer-auto-theme .odometer-digit,
+.odometer.odometer-theme-default .odometer-digit {
+  display: inline-block;
+  vertical-align: baseline !important;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.odometer.odometer-auto-theme .odometer-digit .odometer-digit-spacer,
+.odometer.odometer-theme-default .odometer-digit .odometer-digit-spacer {
+  display: inline-block;
+  vertical-align: baseline !important;
+  line-height: 1;
+  letter-spacing: 0;
+  visibility: hidden;
+}
+
+.odometer.odometer-auto-theme .odometer-digit .odometer-value,
+.odometer.odometer-theme-default .odometer-digit .odometer-value {
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.cilent-word-wide-content .odometer-metric {
+  font-size: clamp(28px, 2.8vw, 42px);
+  line-height: 1;
+}
+
+.sec-3-home-3 .at-brand-revenue .odometer-metric {
+  font-size: clamp(38px, 4.5vw, 60px);
+  line-height: 1.05;
+}
+
+.sec-5-home-3 .scroll-move-right {
+  gap: clamp(28px, 4vw, 56px) !important;
+  flex-wrap: nowrap;
+}
+
+.sec-5-home-3 .scroll-move-right > div {
+  flex: 0 0 auto;
+}
+
+.sec-5-home-3 .odometer-metric {
+  font-size: clamp(40px, 6.5vw, 112px) !important;
+  line-height: 1;
+}
+
+@media (max-width: 991.98px) {
+  .sec-5-home-3 .bg-neutral-900 {
+    padding-top: 72px !important;
+    padding-bottom: 72px !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .cilent-word-wide-content {
+    padding: 14px 16px;
+  }
+
+  .cilent-word-wide-content .odometer-metric {
+    font-size: 28px;
+  }
+
+  .sec-5-home-3 .bg-neutral-900 {
+    padding-top: 56px !important;
+    padding-bottom: 56px !important;
+  }
+}
+
+/* ServicesSection (.sec-4-home-3) full uncropped responsive service images */
+.sec-4-home-3 .service-card-media {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sec-4-home-3 .service-card-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+@media (max-width: 991.98px) {
+  .sec-4-home-3 .service-card-content {
+    padding: 20px !important;
+  }
+
+  .sec-4-home-3 .service-card-content .icon {
+    padding-bottom: 10px !important;
+  }
+
+  .sec-4-home-3 .service-card-content .fz-font-3xl {
+    font-size: 22px !important;
+    line-height: 1.25;
+    margin-bottom: 12px !important;
+  }
+
+  .sec-4-home-3 .service-card-content .bulltes_point {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sec-4-home-3 .service-card-content {
+    padding: 18px 18px 8px !important;
+  }
+
+  .sec-4-home-3 .service-card-content .fz-font-3xl {
+    font-size: 19px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .sec-4-home-3 .service-card-img {
+    width: 100%;
+    height: auto;
+    max-height: 240px;
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .sec-4-home-3 .service-card-content .fz-font-3xl {
+    font-size: 17px !important;
+  }
+
+  .sec-4-home-3 .service-card-content .bulltes_point {
+    font-size: 13px;
+  }
+
+  .sec-4-home-3 .service-card-img {
+    max-height: 210px;
+  }
+}
+
+/* CaseStudiesSection (.sec-6-home-3): readable overlay text over light portfolio screenshots */
+.sec-6-home-3 .alt-portfolio-thumb {
+  aspect-ratio: 16 / 10;
+  min-height: 300px;
+  background-color: #141414;
+}
+
+.sec-6-home-3 .alt-portfolio-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.sec-6-home-3 .alt-portfolio-item:hover .alt-portfolio-img {
+  transform: scale(1.03);
+}
+
+.sec-6-home-3 .alt-portfolio-thumb::before {
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(12, 12, 14, 0.1) 0%,
+    rgba(12, 12, 14, 0.55) 45%,
+    rgba(12, 12, 14, 0.92) 100%
+  );
+  z-index: 1;
+}
+
+.sec-6-home-3 .alt-portfolio-btn {
+  left: 32px;
+  right: 32px;
+  bottom: 28px;
+  z-index: 2;
+  transform: translateY(0);
+}
+
+.sec-6-home-3 .alt-portfolio-btn .des {
+  opacity: 0.92;
+  visibility: visible;
+  max-width: 560px;
+}
+
+@media (max-width: 767.98px) {
+  .sec-6-home-3 .alt-portfolio-thumb {
+    aspect-ratio: 4 / 3;
+    min-height: 260px;
+  }
+
+  .sec-6-home-3 .alt-portfolio-btn {
+    left: 20px;
+    right: 20px;
+    bottom: 18px;
+  }
+}
+
+/* Modern image-free NewsletterSection (.home-3-section-12) */
+.orisa-newsletter-shell {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(32px, 5vw, 68px) clamp(24px, 4.5vw, 64px);
+  border-radius: 32px !important;
+  border: 1px solid var(--at-neutral-100);
+}
+
+.orisa-newsletter-shell::before {
+  display: none;
+}
+
+.orisa-newsletter-glow {
+  position: absolute;
+  top: -120px;
+  right: -90px;
+  width: 340px;
+  height: 340px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(240, 70, 14, 0.16) 0%,
+    rgba(240, 70, 14, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.orisa-newsletter-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--at-theme-primary, #f0460e);
+  background: rgba(240, 70, 14, 0.12);
+  border: 1px solid rgba(240, 70, 14, 0.28);
+}
+
+.orisa-newsletter-title {
+  font-size: clamp(28px, 3.3vw, 48px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 500;
+  color: var(--at-neutral-900);
+}
+
+.orisa-newsletter-copy {
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.6;
+  color: var(--at-neutral-500, #b3b3b3);
+  max-width: 540px;
+}
+
+.orisa-newsletter-perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+
+.orisa-newsletter-perk {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--at-neutral-800, #eaeaea);
+}
+
+.orisa-newsletter-perk-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--at-theme-primary, #f0460e);
+  flex: 0 0 auto;
+}
+
+.orisa-newsletter-card {
+  padding: clamp(20px, 2.5vw, 32px);
+  border-radius: 22px;
+  border: 1px solid var(--at-neutral-100);
+  box-shadow: 0 20px 44px -24px rgba(0, 0, 0, 0.55);
+}
+
+.orisa-newsletter-card-kicker {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--at-neutral-900);
+}
+
+.orisa-newsletter-card-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background-color: var(--at-neutral-50);
+  color: var(--at-neutral-800, #eaeaea);
+  border: 1px solid var(--at-neutral-100);
+}
+
+.orisa-newsletter-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 14px;
+  background-color: var(--at-neutral-50);
+  border: 1px solid var(--at-neutral-100);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.orisa-newsletter-input-wrap:focus-within {
+  border-color: var(--at-theme-primary, #f0460e);
+  box-shadow: 0 0 0 3px rgba(240, 70, 14, 0.16);
+}
+
+.orisa-newsletter-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0 !important;
+  outline: none;
+  background: transparent;
+  padding: 12px 14px;
+  font-size: 15px;
+  color: var(--at-neutral-900);
+}
+
+.orisa-newsletter-input::placeholder {
+  color: var(--at-neutral-500, #b3b3b3);
+  opacity: 0.65;
+}
+
+.orisa-newsletter-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  background-color: var(--at-theme-primary, #f0460e);
+  color: #ffffff;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+
+.orisa-newsletter-submit:hover:not(:disabled) {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.orisa-newsletter-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.orisa-newsletter-feedback {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.orisa-newsletter-feedback.is-success {
+  color: #22c55e;
+}
+
+.orisa-newsletter-feedback.is-error {
+  color: #f87171;
+}
+
+.orisa-newsletter-legal {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--at-neutral-500, #b3b3b3);
+}
+
+.orisa-newsletter-legal-link {
+  color: var(--at-neutral-900);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+@media (max-width: 575.98px) {
+  .orisa-newsletter-shell {
+    border-radius: 24px !important;
+    padding: 28px 20px;
+  }
+
+  .orisa-newsletter-input-wrap {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px;
+  }
+
+  .orisa-newsletter-input {
+    padding: 10px 12px;
+  }
+
+  .orisa-newsletter-submit {
+    width: 100%;
+    padding: 13px 18px;
+  }
+}
+
+/* Header mega-menu & responsive refinements */
+.at-main-menu nav ul li .at-megamenu.orisa-header-megamenu {
+  width: min(640px, 85vw);
+  padding: 24px 28px;
+  border-radius: 16px;
+  border: 1px solid var(--at-neutral-100);
+}
+
+.at-main-menu > nav > ul > li:not(.has-dropdown) > a {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+
+.at-main-menu > nav > ul > li.has-dropdown > a {
+  padding-left: 18px;
+  padding-right: 24px;
+}
+
+/* Footer logo clipping fix & responsive scaling */
+.orisa-footer-root {
+  overflow-x: hidden;
+}
+
+.orisa-footer-logo-wrap {
+  transform: none !important;
+  overflow: visible;
+  padding-top: 6px;
+}
+
+.orisa-footer-brand {
+  font-size: clamp(46px, 5.4vw, 86px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.orisa-footer-brand-link {
+  display: inline-flex;
+  align-items: flex-start;
+  color: inherit;
+  text-decoration: none;
+}
+
+.orisa-footer-reg {
+  font-size: 0.42em !important;
+  line-height: 1;
+  top: 0.15em;
+  margin-left: 2px;
+}
+
+.orisa-footer-connect-title {
+  font-size: clamp(32px, 8.2vw, 148px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.03em;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 991.98px) {
+  .orisa-footer-root .at-footer-area {
+    padding-top: 72px !important;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .orisa-footer-root .at-footer-area {
+    padding-top: 56px !important;
+  }
+
+  .orisa-footer-legal-list {
+    justify-content: center !important;
+    gap: 10px 18px !important;
+  }
+}

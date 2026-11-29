@@ -43,9 +43,9 @@ export function NewsletterSection() {
   };
 
   return (
-    <section id="newsletter" className="home-3-section-12 pb-100">
+    <section id="newsletter" className="home-3-section-12 pt-40 pb-35 lg:px-10">
       <div className="container">
-        <div className="box-newsletter orisa-newsletter-shell bg-neutral-50 border-100">
+        <div className="box-newsletter orisa-newsletter-shell bg-neutral-50 border-100 rounded-[5px]">
           <div className="orisa-newsletter-glow" aria-hidden="true" />
           <div className="row g-4 g-lg-5 align-items-center position-relative">
             <div className="col-lg-7">
@@ -59,7 +59,6 @@ export function NewsletterSection() {
                     <ArrowRightDoubleIcon />
                   </i>
                 </span>
-                <span className="orisa-newsletter-badge">Monthly Briefing</span>
               </div>
 
               <h2 className="orisa-newsletter-title mb-3">

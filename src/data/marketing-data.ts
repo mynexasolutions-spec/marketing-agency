@@ -1,7 +1,11 @@
 import type {
+  BlogArticleItem,
   BrandTile,
   CaseStudyItem,
-  JournalArticleItem,
+  CityHubItem,
+  ExpandedServiceTrack,
+  FaqItem,
+  HeroAvatarItem,
   NavMenuItem,
   ProcessStepItem,
   ServiceItem,
@@ -17,12 +21,37 @@ export const HERO_PILLARS: string[] = [
   '[Future-proof]',
 ];
 
-export const HERO_AVATARS: string[] = [
-  '/assets/imgs/template/avatar/avatar-15.webp',
-  '/assets/imgs/template/avatar/avatar-16.webp',
-  '/assets/imgs/template/avatar/avatar-17.webp',
-  '/assets/imgs/template/avatar/avatar-18.webp',
-  '/assets/imgs/template/avatar/avatar-19.webp',
+export const HERO_AVATARS: HeroAvatarItem[] = [
+  {
+    id: 'client-1',
+    label: 'Startup Founder',
+    bg: 'linear-gradient(135deg, #1D1D1D 0%, #3A3A3D 100%)',
+    fg: '#FEFEFE',
+  },
+  {
+    id: 'client-2',
+    label: 'Ecommerce Brand Lead',
+    bg: 'linear-gradient(135deg, #F0460E 0%, #FF6B35 100%)',
+    fg: '#FEFEFE',
+  },
+  {
+    id: 'client-3',
+    label: 'SaaS Product Director',
+    bg: 'linear-gradient(135deg, #27272A 0%, #52525B 100%)',
+    fg: '#FEFEFE',
+  },
+  {
+    id: 'client-4',
+    label: 'Growth Marketing Head',
+    bg: 'linear-gradient(135deg, #D93807 0%, #F0460E 100%)',
+    fg: '#FEFEFE',
+  },
+  {
+    id: 'client-5',
+    label: 'Enterprise Partner',
+    bg: 'linear-gradient(135deg, #0F0F0F 0%, #262626 100%)',
+    fg: '#FEFEFE',
+  },
 ];
 
 export const OFFCANVAS_AVATARS: string[] = [
@@ -37,11 +66,15 @@ export const MARQUEE_TOPICS: string[] = [
   'Digital Strategy',
   'SEO Optimization',
   'Paid Advertising',
+  'Website & Ecommerce Dev',
   'Social Media Marketing',
+  'AI Business Automation',
   'Lead Generation',
   'Conversion Optimization',
+  'SaaS & Software Dev',
   'Brand Growth',
 ];
+
 export const BRAND_TILES: BrandTile[] = [
   {
     delay: '.4',
@@ -129,7 +162,6 @@ export const BRAND_TILES_AFTER_REVENUE: BrandTile[] = [
   },
 ];
 
-
 export const SERVICES: ServiceItem[] = [
   {
     id: 'performance-marketing',
@@ -144,7 +176,7 @@ export const SERVICES: ServiceItem[] = [
       'ROAS, CPA & conversion tracking',
     ],
     image: '/assets/imgs/services_img/performance-marketing-dashboard.png',
-    imageAlt: 'Performance Marketing Dashboard',
+    imageAlt: 'Performance Marketing Dashboard for Google Ads and PPC campaigns',
     iconKey: 'paid-ads',
   },
   {
@@ -160,7 +192,7 @@ export const SERVICES: ServiceItem[] = [
       'Organic traffic & ranking growth',
     ],
     image: '/assets/imgs/services_img/seo-and-content-growth-dashboard.png',
-    imageAlt: 'SEO and Content Growth Dashboard',
+    imageAlt: 'SEO and Content Growth Dashboard showing local and technical rankings',
     iconKey: 'seo',
   },
   {
@@ -213,6 +245,200 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
+export const EXPANDED_SERVICE_TRACKS: ExpandedServiceTrack[] = [
+  {
+    id: 'digital-marketing',
+    badge: 'Performance & Paid Growth',
+    title: 'Full-Funnel Digital Marketing & Social Ads',
+    summary:
+      'Tailored digital marketing solutions for startups and small businesses across Delhi, Noida, Mumbai, and Aligarh—built to generate qualified leads and predictable ROAS.',
+    highlights: [
+      'Google Ads & High-Intent Search PPC Management',
+      'Meta, Facebook Ads & Instagram Marketing Funnels',
+      'Social Media Marketing & Creative Production',
+      'Affordable Startup & Small Business Growth Retainers',
+    ],
+    targetAudiences: ['Startups in Delhi & Mumbai', 'Small Businesses in Noida & Aligarh', 'D2C & B2B Teams'],
+    iconKey: 'paid-ads',
+  },
+  {
+    id: 'web-development',
+    badge: 'Web & Ecommerce Engineering',
+    title: 'Website Design, Custom Web & Ecommerce Development',
+    summary:
+      'High-speed, mobile-first websites and scalable online stores engineered for search engines, effortless navigation, and higher checkout conversion rates.',
+    highlights: [
+      'Affordable Website Design Services for Small Businesses',
+      'Custom Website Development & Startup Web Platforms',
+      'Ecommerce Website Development (Shopify, Headless & Custom)',
+      'Core Web Vitals Speed Optimization & Responsive UI/UX',
+    ],
+    targetAudiences: ['Growing Startups in Mumbai', 'Ecommerce Brands in Noida & Delhi', 'Local Businesses in Aligarh'],
+    iconKey: 'cro',
+  },
+  {
+    id: 'seo-services',
+    badge: 'Local & Technical Search',
+    title: 'Technical SEO, Local SEO & Organic Revenue',
+    summary:
+      'Capture high-intent search demand with clean site architecture, Google Business Profile authority, schema markup, and city-targeted content strategies.',
+    highlights: [
+      'Local SEO & Map Pack Optimization for Regional Growth',
+      'Technical SEO Audits, Schema & Core Web Vitals Fixes',
+      'Commercial-Intent Landing Pages & Content Clusters',
+      'Transparent Organic Pipeline & Keyword Reporting',
+    ],
+    targetAudiences: ['Local Businesses in Aligarh', 'B2B Firms in Noida', 'Brands in Delhi & Mumbai'],
+    iconKey: 'seo',
+  },
+  {
+    id: 'ai-automation',
+    badge: 'Software, SaaS & AI Systems',
+    title: 'Custom Software, Mobile Apps, SaaS & AI Automation',
+    summary:
+      'End-to-end IT engineering that eliminates repetitive workflows—spanning AI business automation, SaaS platforms, mobile apps, and custom internal software.',
+    highlights: [
+      'AI Workflow & Business Process Automation',
+      'Multi-Tenant SaaS Product Architecture & Development',
+      'iOS, Android & Cross-Platform Mobile App Development',
+      'Custom Software Development & CRM / ERP Integrations',
+    ],
+    targetAudiences: ['Enterprises in Mumbai', 'Tech Teams in Noida', 'Scaleups in Delhi'],
+    iconKey: 'automation',
+  },
+];
+
+export const CITY_HUBS: CityHubItem[] = [
+  {
+    id: 'delhi',
+    city: 'Delhi',
+    regionLabel: 'National Capital Region',
+    headline: 'Best Digital Marketing, SEO & Software Partner in Delhi',
+    description:
+      'We help ambitious startups and small businesses in Delhi win market share with affordable website design services, high-ROI Google Ads & social media marketing, local SEO, and full-stack software & mobile app development.',
+    primaryServices: [
+      'Best digital marketing agency for small businesses in Delhi',
+      'Digital marketing solutions for startups in Delhi',
+      'Affordable website design services in Delhi & Ecommerce dev',
+      'Social Media Marketing & Google Ads Agency in Delhi',
+      'Software & Mobile App Development Company in Delhi',
+    ],
+    idealFor: ['D2C & Retail Brands', 'Funded Startups', 'Local Service Providers', 'SaaS & B2B Teams'],
+    keywords: [
+      'Best Digital Marketing Agency in Delhi',
+      'Digital Marketing Agency for Startups in Delhi',
+      'Website Development Company in Delhi',
+      'Ecommerce Website Development in Delhi',
+      'Best SEO Company in Delhi',
+      'Social Media Marketing Agency in Delhi',
+      'Google Ads Agency in Delhi',
+      'Mobile App Development Company in Delhi',
+    ],
+  },
+  {
+    id: 'noida',
+    city: 'Noida',
+    regionLabel: 'Delhi NCR Tech Corridor',
+    headline: 'Affordable Digital Marketing, Ecommerce & AI Automation in Noida',
+    description:
+      'From Sector 62 tech hubs to fast-scaling commerce brands, Nexa delivers affordable digital marketing, custom website & ecommerce development, technical SEO, PPC management, SaaS engineering, and AI business automation in Noida.',
+    primaryServices: [
+      'Affordable digital marketing company in Noida',
+      'Ecommerce website development agency in Noida',
+      'Best IT company for business automation in Noida',
+      'Custom Website Development & Technical SEO Agency in Noida',
+      'PPC Management & SaaS Development Company in Noida',
+    ],
+    idealFor: ['IT & SaaS Companies', 'Ecommerce Storefronts', 'Small Businesses', 'Growth Enterprises'],
+    keywords: [
+      'Affordable Digital Marketing Agency in Noida',
+      'Digital Marketing Agency for Small Businesses in Noida',
+      'Website Development Company in Noida',
+      'Custom Website Development in Noida',
+      'Technical SEO Agency in Noida',
+      'PPC Management Company in Noida',
+      'SaaS Development Company in Noida',
+    ],
+  },
+  {
+    id: 'mumbai',
+    city: 'Mumbai',
+    regionLabel: 'Commercial & Startup Capital',
+    headline: 'Web Development, AI Automation & Performance Growth in Mumbai',
+    description:
+      'Supporting Mumbai startups and enterprises with high-converting web platforms, ecommerce stores, Facebook Ads & paid acquisition, local SEO, custom software engineering, and AI automation pipelines.',
+    primaryServices: [
+      'Professional website development company in Mumbai',
+      'Best web development company for startups in Mumbai',
+      'Ecommerce Website Development & Local SEO Agency in Mumbai',
+      'Facebook Ads & Digital Marketing Agency in Mumbai',
+      'AI Automation & Custom Software Development Company in Mumbai',
+    ],
+    idealFor: ['Venture-Backed Startups', 'Fashion & D2C Ecommerce', 'Fintech & B2B Brands', 'Enterprise Teams'],
+    keywords: [
+      'Best Digital Marketing Agency in Mumbai',
+      'Digital Marketing Agency for Startups in Mumbai',
+      'Website Development Company in Mumbai',
+      'Ecommerce Website Development in Mumbai',
+      'Best SEO Company in Mumbai',
+      'Facebook Ads Agency in Mumbai',
+      'AI Automation Agency in Mumbai',
+      'Custom Software Development Company in Mumbai',
+    ],
+  },
+  {
+    id: 'aligarh',
+    city: 'Aligarh',
+    regionLabel: 'Regional Growth & Local SEO Hub',
+    headline: 'Best Local SEO, Web Design & Digital Marketing Agency in Aligarh',
+    description:
+      'Empowering local businesses, educational institutions, manufacturers, and emerging brands in Aligarh with top-ranking local SEO, responsive website design, Instagram marketing, and affordable digital marketing services.',
+    primaryServices: [
+      'Best SEO agency for local businesses in Aligarh',
+      'Affordable Digital Marketing Agency for Small Businesses in Aligarh',
+      'Website Development & Web Design Company in Aligarh',
+      'Local SEO Services & Google Map Pack Growth in Aligarh',
+      'Instagram Marketing Agency in Aligarh',
+    ],
+    idealFor: ['Local Retail & Clinics', 'Manufacturing & Exports', 'Education & Institutes', 'Small Businesses'],
+    keywords: [
+      'Best Digital Marketing Agency in Aligarh',
+      'Digital Marketing Agency for Small Businesses in Aligarh',
+      'Website Development Company in Aligarh',
+      'Web Design Company in Aligarh',
+      'Best SEO Company in Aligarh',
+      'Local SEO Agency in Aligarh',
+      'Instagram Marketing Agency in Aligarh',
+    ],
+  },
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'small-business-packages',
+    question: 'Do you offer affordable digital marketing and website packages for small businesses and startups?',
+    answer:
+      'Yes. We structure modular growth retainers and fixed-scope website design sprints tailored for small businesses in Aligarh, Noida, and Delhi as well as fast-scaling startups in Mumbai—focusing on high-impact channels first so every rupee drives measurable ROI.',
+  },
+  {
+    id: 'website-ecommerce-timeline',
+    question: 'How fast can Nexa launch a custom website or ecommerce store?',
+    answer:
+      'High-converting business websites typically launch in 2 to 4 weeks, while full custom ecommerce storefronts and startup SaaS web apps take 4 to 8 weeks—complete with technical SEO foundations, responsive design, and analytics tracking.',
+  },
+  {
+    id: 'seo-results-timeline',
+    question: 'How does your Local SEO and Technical SEO work for cities like Aligarh, Delhi, Noida, and Mumbai?',
+    answer:
+      'We combine Google Business Profile optimization, city-specific service pages, schema markup, fast Core Web Vitals performance, and high-intent content clusters so local customers find and contact your business first.',
+  },
+  {
+    id: 'ai-automation-software',
+    question: 'What kind of AI automation and custom software solutions do you build?',
+    answer:
+      'Our engineering team automates lead capture, CRM workflows, WhatsApp/email nurturing, reporting dashboards, custom SaaS products, and mobile apps—connecting your marketing funnel directly to sales operations.',
+  },
+];
 
 export const STATS_STRIP: StatItem[] = [
   { count: '120', suffix: '%', label: 'ROI increase' },
@@ -221,7 +447,6 @@ export const STATS_STRIP: StatItem[] = [
   { count: '18', suffix: 'K+', label: 'Audience reached' },
   { count: '500', suffix: 'K+', label: 'Leads generated' },
 ];
-
 
 export const CASE_STUDIES: CaseStudyItem[] = [
   {
@@ -271,6 +496,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     description:
       'Developed an elegant ecommerce experience for a premium ethnic fashion brand, combining editorial-style visuals, sophisticated typography, product storytelling, and seamless shopping navigation.',
     image: '/assets/imgs/our_work/BINOY-Tradition-in-Style-Premium-Ethnic-.png',
+    featured: true,
     outcomes: [
       'Premium Fashion Presentation',
       'Elegant Product Discovery',
@@ -341,7 +567,6 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   },
 ];
 
-
 export const SOLUTION_PILLARS: string[] = [
   'Strategy-led digital marketing built around your goals',
   'Creative campaigns that capture attention and drive action',
@@ -384,7 +609,6 @@ export const TEAM_MEMBERS: TeamMemberItem[] = [
   },
 ];
 
-
 export const GROWTH_PROCESS_STEPS: ProcessStepItem[] = [
   {
     number: '01',
@@ -423,14 +647,14 @@ export const GROWTH_PROCESS_STEPS: ProcessStepItem[] = [
   },
 ];
 
-
-export const JOURNAL_ARTICLES: JournalArticleItem[] = [
+export const BLOG_ARTICLES: BlogArticleItem[] = [
   {
     id: 'scaling-paid-ads-roas',
     category: 'Paid Media',
     title: 'Scaling Meta & Google Ads Without Losing ROAS Efficiency',
     author: 'Jacob Jones',
     date: 'Nov 18, 2026',
+    readTime: '5 min read',
     image: '/assets/imgs/pages/img-71.webp',
     excerpt:
       'How structured creative testing, budget pacing, and audience consolidation keep acquisition costs predictable as spend scales.',
@@ -439,6 +663,12 @@ export const JOURNAL_ARTICLES: JournalArticleItem[] = [
       'Rotate fresh creative hooks every two weeks to prevent ad fatigue.',
       'Optimize bidding around qualified pipeline value rather than raw clicks.',
     ],
+    fullContent: [
+      'Scaling paid acquisition on Google Ads and Meta rarely fails because of targeting alone—it breaks when creative velocity and landing-page conversion rate fail to keep pace with higher daily spend.',
+      'High-performing agencies separate bottom-of-funnel search capture from broad social prospecting, allowing algorithms to learn cleanly without cannibalizing branded queries.',
+      'By feeding first-party CRM conversions back into Google Ads and Facebook Ads via server-side APIs, startups and ecommerce brands across Delhi, Noida, and Mumbai scale volume while protecting ROAS.',
+    ],
+    tags: ['Google Ads', 'Facebook Ads', 'PPC Management', 'ROAS'],
   },
   {
     id: 'search-intent-organic-pipeline',
@@ -446,6 +676,7 @@ export const JOURNAL_ARTICLES: JournalArticleItem[] = [
     title: 'Search Intent Mapping: Turning Organic Traffic Into Pipeline',
     author: 'Amelia Courtney',
     date: 'Nov 11, 2026',
+    readTime: '6 min read',
     image: '/assets/imgs/pages/img-72.webp',
     excerpt:
       'A practical framework for prioritizing commercial-intent keywords, comparison pages, and technical SEO wins that convert.',
@@ -454,6 +685,12 @@ export const JOURNAL_ARTICLES: JournalArticleItem[] = [
       'Align internal linking and CTAs with the visitor’s buying stage.',
       'Track organic assisted conversions alongside keyword rankings.',
     ],
+    fullContent: [
+      'Traffic without buyer intent inflates analytics dashboards without moving revenue. Modern SEO starts by mapping commercial-intent queries directly to dedicated service and city landing pages.',
+      'Whether a user searches for technical SEO services in Noida or a local SEO company in Delhi or Aligarh, matching headline clarity, structured schema, and proof immediately lifts lead conversion.',
+      'Pair clean internal links with fast Core Web Vitals so crawlers index every priority service page effortlessly.',
+    ],
+    tags: ['Technical SEO', 'Local SEO', 'Organic Growth'],
   },
   {
     id: 'landing-page-cro-fixes',
@@ -461,6 +698,7 @@ export const JOURNAL_ARTICLES: JournalArticleItem[] = [
     title: 'Landing Page Psychology: 5 Friction Fixes That Lift Conversions',
     author: 'Darrell Steward',
     date: 'Nov 4, 2026',
+    readTime: '4 min read',
     image: '/assets/imgs/pages/img-73.webp',
     excerpt:
       'Small hierarchy, messaging, and form-flow improvements that turn existing ad clicks into measurable revenue gains.',
@@ -469,6 +707,11 @@ export const JOURNAL_ARTICLES: JournalArticleItem[] = [
       'Place verifiable proof and client metrics right before primary CTAs.',
       'Simplify lead forms to capture high-intent inquiries without drop-off.',
     ],
+    fullContent: [
+      'Most websites leak over half of their paid traffic because the hero section speaks vaguely instead of confirming the visitor is in the exact right place.',
+      'By tightening visual hierarchy, surfacing real case study outcomes above the fold, and trimming multi-field forms down to high-signal inputs, small businesses see immediate conversion lifts without increasing ad spend.',
+    ],
+    tags: ['Website Design', 'CRO', 'Landing Pages'],
   },
   {
     id: 'server-side-attribution-funnels',
@@ -476,6 +719,7 @@ export const JOURNAL_ARTICLES: JournalArticleItem[] = [
     title: 'Server-Side Tracking & Multi-Touch Attribution for Modern Funnels',
     author: 'Esther Howard',
     date: 'Oct 26, 2026',
+    readTime: '7 min read',
     image: '/assets/imgs/pages/img-51.webp',
     excerpt:
       'Closing signal gaps across GA4, Meta CAPI, and CRM events so marketing teams allocate spend with complete clarity.',
@@ -484,6 +728,11 @@ export const JOURNAL_ARTICLES: JournalArticleItem[] = [
       'Connect CRM deal stages back to ad platforms for smarter bidding.',
       'Evaluate channel contribution across first-touch and assisted journeys.',
     ],
+    fullContent: [
+      'Browser privacy updates and third-party cookie restrictions cause standard pixel setups to undercount up to 30% of real customer conversions.',
+      'Server-side tracking pipelines unify GA4, Meta Conversions API, Google Enhanced Conversions, and CRM revenue stages—giving founders true visibility into channel payback.',
+    ],
+    tags: ['Analytics', 'Attribution', 'GA4'],
   },
   {
     id: 'lifecycle-email-automation',
@@ -491,6 +740,7 @@ export const JOURNAL_ARTICLES: JournalArticleItem[] = [
     title: 'Lifecycle Email Workflows That Recover Lost Leads Automatically',
     author: 'Amelia Courtney',
     date: 'Oct 18, 2026',
+    readTime: '5 min read',
     image: '/assets/imgs/pages/img-52.webp',
     excerpt:
       'Building behavior-triggered nurture sequences that re-engage prospects, shorten sales cycles, and increase customer LTV.',
@@ -499,6 +749,11 @@ export const JOURNAL_ARTICLES: JournalArticleItem[] = [
       'Score leads by engagement signals before routing to sales teams.',
       'Test plain-text founder notes alongside visual product proof.',
     ],
+    fullContent: [
+      'Acquiring a click is expensive—letting high-intent leads go cold after one visit leaves significant revenue on the table.',
+      'Automated lifecycle workflows segment leads by service interest, deliver targeted case studies, and alert sales teams the moment a prospect returns to pricing or audit pages.',
+    ],
+    tags: ['Marketing Automation', 'AI Automation', 'CRM'],
   },
   {
     id: 'high-converting-ad-creative',
@@ -506,6 +761,7 @@ export const JOURNAL_ARTICLES: JournalArticleItem[] = [
     title: 'Why High-Converting Ad Creative Starts With Positioning Clarity',
     author: 'Jacob Jones',
     date: 'Oct 9, 2026',
+    readTime: '5 min read',
     image: '/assets/imgs/pages/img-53.webp',
     excerpt:
       'How sharp value framing, contrast-led art direction, and clear proof points lower blended acquisition costs in crowded feeds.',
@@ -514,105 +770,164 @@ export const JOURNAL_ARTICLES: JournalArticleItem[] = [
       'Keep visual tone consistent from paid social ads to landing pages.',
       'Build modular creative templates for rapid weekly A/B iteration.',
     ],
+    fullContent: [
+      'In modern Instagram and Facebook feeds, creative IS targeting. Clear contrast, benefit-led hooks, and authentic social proof immediately separate high-growth brands from generic agency templates.',
+    ],
+    tags: ['Instagram Marketing', 'Social Media', 'Ad Creative'],
+  },
+  {
+    id: 'local-seo-small-business-aligarh-delhi',
+    category: 'SEO Growth',
+    title: 'Local SEO Playbook for Small Businesses in Aligarh & Delhi NCR',
+    author: 'Amelia Courtney',
+    date: 'Oct 2, 2026',
+    readTime: '6 min read',
+    image: '/assets/imgs/pages/img-72.webp',
+    excerpt:
+      'How small businesses in Aligarh, Noida, and Delhi outrank larger competitors in Google Search and Maps using hyper-local SEO.',
+    keyTakeaways: [
+      'Optimize Google Business Profile categories, photos, and weekly updates.',
+      'Publish dedicated city + service landing pages with LocalBusiness schema.',
+      'Build consistent local citations and verified customer review velocity.',
+    ],
+    fullContent: [
+      'For small businesses in Aligarh and neighborhood brands across Delhi NCR, appearing in the top three Google Map Pack positions generates higher-converting calls than expensive broad ads.',
+      'By pairing fast responsive web design with structured LocalBusiness JSON-LD and genuine customer review workflows, local companies dominate high-intent "near me" and city-specific searches.',
+    ],
+    tags: ['Local SEO Aligarh', 'Small Business Delhi', 'Google Maps SEO'],
+  },
+  {
+    id: 'ecommerce-saas-ai-automation-noida-mumbai',
+    category: 'Web & Tech',
+    title: 'Ecommerce, SaaS & AI Automation Stack for Startups in Noida & Mumbai',
+    author: 'Esther Howard',
+    date: 'Sep 24, 2026',
+    readTime: '7 min read',
+    image: '/assets/imgs/pages/img-51.webp',
+    excerpt:
+      'Designing fast custom websites, scalable ecommerce checkouts, and AI business automation workflows built for startup velocity.',
+    keyTakeaways: [
+      'Choose clean modular web architecture that hits sub-second Core Web Vitals.',
+      'Automate repetitive lead qualification, support triage, and order updates with AI.',
+      'Unify web, mobile app, and marketing attribution data from day one.',
+    ],
+    fullContent: [
+      'Fast-growing startups in Mumbai and IT-driven teams in Noida need more than static brochure sites—they need custom web platforms, ecommerce stores, and AI automation that multiply team output.',
+      'Connecting custom Next.js storefronts, SaaS portals, and mobile apps directly to automated CRM and analytics pipelines ensures every marketing dollar compounds efficiently.',
+    ],
+    tags: ['Ecommerce Noida', 'Web Development Mumbai', 'AI Automation', 'SaaS'],
   },
 ];
 
 export const POPULAR_SEARCHES: string[] = [
-  'UI / UX Design',
-  'Photography',
-  'Digital Marketing',
-  'Creative',
-  'Innovative',
-  'Visionary',
-  'Disruptive',
-  'Adaptive',
-  'Reliable',
-  'Scalable',
-  'Impactful',
-  'Dynamic',
+  'Digital Marketing Delhi',
+  'SEO Services Aligarh',
+  'Website Development Mumbai',
+  'Ecommerce Noida',
+  'AI Automation',
+  'Google Ads & PPC',
+  'SaaS Development',
+  'Instagram Marketing',
+  'Mobile App Development',
+  'Conversion Optimization',
+  'Custom Software',
+  'Small Business Growth',
 ];
 
 export const HEADER_MENU_ITEMS: NavMenuItem[] = [
   {
     label: 'Home',
-    href: '/#hero',
+    href: '/',
   },
   {
     label: 'Services',
-    href: '/#services',
+    href: '/services',
     isMegaMenu: true,
     columns: [
       {
-        title: 'Core Capabilities',
+        title: 'Digital & SEO Growth',
         items: [
-          { label: 'Performance Marketing', href: '/#services' },
-          { label: 'SEO & Content Growth', href: '/#services' },
-          { label: 'Conversion Optimization', href: '/#services' },
-          { label: 'Marketing Automation', href: '/#services' },
-          { label: 'Analytics & Attribution', href: '/#services' },
+          { label: 'All Services Overview', href: '/services' },
+          { label: 'Performance & Google Ads', href: '/services#digital-marketing' },
+          { label: 'Local & Technical SEO', href: '/services#seo-services' },
+          { label: 'Social Media & Instagram Ads', href: '/services#digital-marketing' },
+          { label: 'CRO & Analytics Attribution', href: '/services#core-services' },
         ],
       },
       {
-        title: 'Growth System',
+        title: 'Web, Software & AI',
         items: [
-          { label: 'Our Growth Process', href: '/#process' },
-          { label: 'Why Nexa Solutions', href: '/#solutions' },
-          { label: 'Trusted Platforms', href: '/#brands' },
-          { label: 'Free Growth Audit', href: '/#growth-audit', action: 'open-audit' },
+          { label: 'Website & Web Design', href: '/services#web-development' },
+          { label: 'Ecommerce Development', href: '/services#web-development' },
+          { label: 'SaaS & Custom Software', href: '/services#ai-automation' },
+          { label: 'Mobile App & AI Automation', href: '/services#ai-automation' },
+          { label: 'Free Growth Audit', href: '/contact', action: 'open-audit' },
         ],
       },
     ],
   },
   {
     label: 'Work',
-    href: '/#case-studies',
+    href: '/work',
     isMegaMenu: true,
     columns: [
       {
-        title: 'Featured Projects',
+        title: 'Featured Case Studies',
         items: [
-          { label: 'SaaS MRKT — B2B Marketplace', href: '/#case-studies', action: 'open-case', targetId: 'saas-marketplace' },
-          { label: 'Tint Studio LDN — Automotive', href: '/#case-studies', action: 'open-case', targetId: 'tint-studio' },
-          { label: 'BINOY — Fashion Ecommerce', href: '/#case-studies', action: 'open-case', targetId: 'binoy-fashion' },
+          { label: 'All Client Work & Results', href: '/work' },
+          { label: 'SaaS MRKT — B2B Marketplace', href: '/work#saas-marketplace', action: 'open-case', targetId: 'saas-marketplace' },
+          { label: 'Tint Studio LDN — Automotive', href: '/work#tint-studio', action: 'open-case', targetId: 'tint-studio' },
+          { label: 'BINOY — Fashion Ecommerce', href: '/work#binoy-fashion', action: 'open-case', targetId: 'binoy-fashion' },
         ],
       },
       {
-        title: 'Client Case Studies',
+        title: 'Industry Success',
         items: [
-          { label: 'Blue Stars — Education', href: '/#case-studies', action: 'open-case', targetId: 'blue-stars' },
-          { label: 'Country Bee — Organic D2C', href: '/#case-studies', action: 'open-case', targetId: 'country-bee' },
-          { label: 'West Camp — Hospitality', href: '/#case-studies', action: 'open-case', targetId: 'west-camp-jaisalmer' },
+          { label: 'Blue Stars — Education', href: '/work#blue-stars', action: 'open-case', targetId: 'blue-stars' },
+          { label: 'Country Bee — Organic D2C', href: '/work#country-bee', action: 'open-case', targetId: 'country-bee' },
+          { label: 'West Camp — Hospitality', href: '/work#west-camp-jaisalmer', action: 'open-case', targetId: 'west-camp-jaisalmer' },
         ],
       },
     ],
   },
   {
     label: 'About',
-    href: '/#solutions',
+    href: '/about',
     items: [
-      { label: 'Agency Overview', href: '/#solutions' },
-      { label: 'Growth Process', href: '/#process' },
-      { label: 'Leadership Team', href: '/#team' },
-      { label: 'Trusted Brands', href: '/#brands' },
+      { label: 'About Nexa Agency', href: '/about' },
+      { label: 'Our Approach & Pillars', href: '/about#solutions' },
+      { label: '5-Step Growth Process', href: '/about#process' },
+      { label: 'Leadership Team', href: '/about#team' },
+      { label: 'Trusted Platforms', href: '/about#brands' },
     ],
   },
   {
-    label: 'Journal',
-    href: '/#journal',
+    label: 'Blog',
+    href: '/blog',
     items: [
-      { label: 'All Growth Articles', href: '/#journal' },
-      { label: 'Scaling Paid Ads & ROAS', href: '/#journal', action: 'open-article', targetId: 'scaling-paid-ads-roas' },
-      { label: 'Search Intent & SEO Pipeline', href: '/#journal', action: 'open-article', targetId: 'search-intent-organic-pipeline' },
-      { label: 'Landing Page CRO Fixes', href: '/#journal', action: 'open-article', targetId: 'landing-page-cro-fixes' },
-      { label: 'Monthly Newsletter', href: '/#newsletter' },
+      { label: 'All Growth Blog Posts', href: '/blog' },
+      { label: 'Scaling Paid Ads & ROAS', href: '/blog#scaling-paid-ads-roas', action: 'open-article', targetId: 'scaling-paid-ads-roas' },
+      { label: 'Local SEO for Aligarh & Delhi', href: '/blog#local-seo-small-business-aligarh-delhi', action: 'open-article', targetId: 'local-seo-small-business-aligarh-delhi' },
+      { label: 'Ecommerce, SaaS & AI Stack', href: '/blog#ecommerce-saas-ai-automation-noida-mumbai', action: 'open-article', targetId: 'ecommerce-saas-ai-automation-noida-mumbai' },
+      { label: 'Monthly Newsletter', href: '/blog#newsletter' },
     ],
   },
   {
     label: 'Contact',
-    href: '/#contact',
+    href: '/contact',
     items: [
-      { label: 'Contact & Office', href: '/#contact' },
-      { label: 'Request Growth Audit', href: '/#growth-audit', action: 'open-audit' },
+      { label: 'Contact & Free Audit', href: '/contact' },
+      { label: 'Marketing Solutions', href: '/contact#marketing-solutions' },
+      { label: 'FAQs & Timelines', href: '/contact#faqs' },
     ],
   },
+];
+
+
+export const BUDGET_OPTIONS: string[] = [
+  '₹15,000 - ₹35,000 / mo (Small Business / Starter)',
+  '₹35,000 - ₹75,000 / mo (Startup Growth)',
+  '₹75,000 - ₹1,50,000 / mo (Scaling / Ecommerce)',
+  '₹1,50,000 - ₹3,00,000 / mo (Full-Funnel & Tech)',
+  '₹3,00,000+ / mo (Enterprise / AI Automation)',
 ];

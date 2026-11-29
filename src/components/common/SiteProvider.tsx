@@ -1,8 +1,9 @@
 'use client';
 
 import React, { createContext, useCallback, useContext, useEffect, useState, useSyncExternalStore } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
-import { CASE_STUDIES, JOURNAL_ARTICLES } from '@/data/marketing-data';
+import { BLOG_ARTICLES, CASE_STUDIES } from '@/data/marketing-data';
 import type { ActiveModalState, NavLinkItem, ThemeMode } from '@/types/site';
 
 interface SiteContextValue {
@@ -18,10 +19,26 @@ interface SiteContextValue {
   activeModal: ActiveModalState;
   setActiveModal: (modal: ActiveModalState) => void;
   scrollToSection: (sectionId: string) => void;
+  navigateTo: (href: string) => void;
   handleNavAction: (item: NavLinkItem, closeOverlays?: boolean) => void;
 }
 
 const THEME_EVENT = 'orisa-theme-change';
+
+const SECTION_ROUTE_FALLBACKS: Record<string, string> = {
+  hero: '/',
+  services: '/services',
+  'case-studies': '/work',
+  solutions: '/about#solutions',
+  brands: '/about#brands',
+  team: '/about#team',
+  process: '/about#process',
+  blog: '/blog',
+  journal: '/blog',
+  contact: '/contact',
+  'growth-audit': '/contact',
+  newsletter: '/#newsletter',
+};
 
 function subscribeTheme(callback: () => void): () => void {
   window.addEventListener(THEME_EVENT, callback);
@@ -43,6 +60,8 @@ function getServerThemeSnapshot(): ThemeMode {
 const SiteContext = createContext<SiteContextValue | null>(null);
 
 export function SiteProvider({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
+  const pathname = usePathname();
   const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
   const [isSearchOpen, setSearchOpen] = useState(false);
   const [isSidebarOpen, setSidebarOpen] = useState(false);
@@ -73,28 +92,65 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const scrollToSection = useCallback((sectionId: string) => {
-    const cleanId = sectionId.replace(/^\/?#/, '');
-    if (!cleanId) {
-      const smoother = ScrollSmoother.get();
-      if (smoother) {
-        smoother.scrollTo(0, true);
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-      return;
-    }
-
-    const target = document.getElementById(cleanId);
-    if (!target) return;
-
+  const scrollToTop = useCallback(() => {
     const smoother = ScrollSmoother.get();
     if (smoother) {
-      smoother.scrollTo(target, true, 'top top');
+      smoother.scrollTo(0, true);
     } else {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, []);
+
+  const scrollToSection = useCallback(
+    (sectionId: string) => {
+      const cleanId = sectionId.replace(/^\/?#/, '');
+      if (!cleanId) {
+        if (pathname !== '/') {
+          router.push('/');
+        } else {
+          scrollToTop();
+        }
+        return;
+      }
+
+      const target = document.getElementById(cleanId);
+      if (target) {
+        const smoother = ScrollSmoother.get();
+        if (smoother) {
+          smoother.scrollTo(target, true, 'top top');
+        } else {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        return;
+      }
+
+      const fallbackRoute = SECTION_ROUTE_FALLBACKS[cleanId];
+      if (fallbackRoute) {
+        router.push(fallbackRoute);
+      }
+    },
+    [pathname, router, scrollToTop],
+  );
+
+  const navigateTo = useCallback(
+    (href: string) => {
+      const [rawPath, rawHash] = href.split('#');
+      const targetPath = rawPath || '/';
+      const hash = rawHash ?? '';
+
+      if (targetPath === pathname) {
+        if (hash) {
+          scrollToSection(hash);
+        } else {
+          scrollToTop();
+        }
+        return;
+      }
+
+      router.push(href);
+    },
+    [pathname, router, scrollToSection, scrollToTop],
+  );
 
   const handleNavAction = useCallback(
     (item: NavLinkItem, closeOverlays = true) => {
@@ -116,19 +172,16 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
           return;
         }
       } else if (item.action === 'open-article' && item.targetId) {
-        const found = JOURNAL_ARTICLES.find((a) => a.id === item.targetId);
+        const found = BLOG_ARTICLES.find((a) => a.id === item.targetId);
         if (found) {
           setActiveModal({ type: 'article', item: found });
           return;
         }
       }
 
-      if (item.href.includes('#')) {
-        const hashPart = item.href.split('#')[1] ?? '';
-        scrollToSection(hashPart);
-      }
+      navigateTo(item.href);
     },
-    [scrollToSection, setTheme],
+    [navigateTo, setTheme],
   );
 
   useEffect(() => {
@@ -163,6 +216,7 @@ export function SiteProvider({ children }: { children: React.ReactNode }) {
         activeModal,
         setActiveModal,
         scrollToSection,
+        navigateTo,
         handleNavAction,
       }}
     >

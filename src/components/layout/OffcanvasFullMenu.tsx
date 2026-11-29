@@ -7,7 +7,7 @@ import { useSite } from '@/components/common/SiteProvider';
 import { SocialIconsList } from '@/components/icons/OrisaIcons';
 
 export function OffcanvasFullMenu() {
-  const { isFullMenuOpen, setFullMenuOpen, scrollToSection, handleNavAction } = useSite();
+  const { isFullMenuOpen, setFullMenuOpen, navigateTo, handleNavAction } = useSite();
   const [closingTemp, setClosingTemp] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
 
@@ -35,16 +35,16 @@ export function OffcanvasFullMenu() {
         <div className="at-offcanvas-2-left">
           <div className="at-header-logo d-flex justify-content-between align-items-center mb-50">
             <Link
-              href="/#hero"
+              href="/"
               onClick={(e) => {
                 e.preventDefault();
                 closeMenu();
-                scrollToSection('hero');
+                navigateTo('/');
               }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                className="dark-mode-invert"
+                className="invert-0"
                 style={{ width: '30px' }}
                 src="/assets/imgs/template/logo/favicon.svg"
                 alt="Nexa"
@@ -65,7 +65,7 @@ export function OffcanvasFullMenu() {
           </div>
 
           <div className="at-offcanvas-menu counter-row">
-            <nav>
+            <nav aria-label="Full screen navigation">
               <ul>
                 {HEADER_MENU_ITEMS.map((menu) => {
                   const isActive = openMenu === menu.label;
@@ -75,20 +75,16 @@ export function OffcanvasFullMenu() {
                   const hasChildren = flatItems.length > 0;
                   return (
                     <li key={menu.label} className={`${hasChildren ? 'has-dropdown' : ''}${isActive ? ' active' : ''}`}>
-                      <a
+                      <Link
                         href={menu.href}
                         onClick={(e) => {
                           e.preventDefault();
-                          if (hasChildren) {
-                            toggleSubmenu(menu.label);
-                          } else {
-                            closeMenu();
-                            scrollToSection(menu.href.replace('/#', ''));
-                          }
+                          closeMenu();
+                          navigateTo(menu.href);
                         }}
                       >
                         {menu.label}
-                      </a>
+                      </Link>
                       {hasChildren && (
                         <>
                           <ul
@@ -97,7 +93,7 @@ export function OffcanvasFullMenu() {
                           >
                             {flatItems.map((item, idx) => (
                               <li key={`${menu.label}-full-${item.label}-${idx}`}>
-                                <a
+                                <Link
                                   href={item.href}
                                   onClick={(e) => {
                                     e.preventDefault();
@@ -105,7 +101,7 @@ export function OffcanvasFullMenu() {
                                   }}
                                 >
                                   {item.label}
-                                </a>
+                                </Link>
                               </li>
                             ))}
                           </ul>

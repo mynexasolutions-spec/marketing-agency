@@ -4,7 +4,7 @@ export function MarqueeTickerSection() {
   const repeatedTopics = [...MARQUEE_TOPICS, ...MARQUEE_TOPICS];
 
   return (
-    <div className="sec-2-home-3 overflow-hidden">
+    <section className="sec-2-home-3 overflow-hidden">
       <div className="bg-neutral-900 py-4 changeless carouselTicker carouselTicker-right">
         <ul className="d-flex align-items-center justify-content-center gap-4 carouselTicker__list">
           {repeatedTopics.map((topic, index) => (
@@ -20,6 +20,6 @@ export function MarqueeTickerSection() {
           ))}
         </ul>
       </div>
-    </div>
+    </section>
   );
 }

@@ -31,6 +31,33 @@ export interface ServiceItem {
   iconKey: 'paid-ads' | 'seo' | 'cro' | 'automation' | 'analytics';
 }
 
+export interface ExpandedServiceTrack {
+  id: string;
+  badge: string;
+  title: string;
+  summary: string;
+  highlights: string[];
+  targetAudiences: string[];
+  iconKey: 'paid-ads' | 'seo' | 'cro' | 'automation' | 'analytics';
+}
+
+export interface CityHubItem {
+  id: string;
+  city: string;
+  regionLabel: string;
+  headline: string;
+  description: string;
+  primaryServices: string[];
+  idealFor: string[];
+  keywords: string[];
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export interface CaseStudyItem {
   id: string;
   title: string;
@@ -59,15 +86,25 @@ export interface ProcessStepItem {
   avatar: string;
 }
 
-export interface JournalArticleItem {
+export interface BlogArticleItem {
   id: string;
   category: string;
   title: string;
   author: string;
   date: string;
+  readTime: string;
   image: string;
   excerpt: string;
   keyTakeaways: string[];
+  fullContent: string[];
+  tags: string[];
+}
+
+export interface HeroAvatarItem {
+  id: string;
+  label: string;
+  bg: string;
+  fg: string;
 }
 
 export interface StatItem {
@@ -92,7 +129,7 @@ export interface BrandTile {
 export type ActiveModalState =
   | { type: 'audit'; source?: string }
   | { type: 'case-study'; item: CaseStudyItem }
-  | { type: 'article'; item: JournalArticleItem }
+  | { type: 'article'; item: BlogArticleItem }
   | { type: 'team'; item: TeamMemberItem }
   | { type: 'legal'; title: 'Term & Conditions' | 'Privacy Policy' | 'Terms of Use' | 'Refund Policy' }
   | null;

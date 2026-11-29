@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
+import { BUDGET_OPTIONS } from '@/data/marketing-data';
 import { useSite } from '@/components/common/SiteProvider';
 
 const LEGAL_COPY: Record<
@@ -30,7 +31,7 @@ export function SiteModals() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
-  const [budget, setBudget] = useState('$10k - $25k / mo');
+  const [budget, setBudget] = useState(BUDGET_OPTIONS[1]);
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
@@ -108,9 +109,9 @@ export function SiteModals() {
             <span className="category-tag mb-3">
               <span className="dot" /> Free Growth Audit
             </span>
-            <h3 className="h4 fw-700 mb-2">Turn marketing into a growth engine</h3>
+            <h3 className="h5 fw-700 mb-2">Turn marketing into a growth engine</h3>
             <p className="fz-font-md mb-4">
-              Share your goals and our performance team will prepare a tailored channel, creative, and conversion audit.
+              Share your goals and our performance, SEO, web, and automation team will prepare a tailored channel and conversion roadmap.
             </p>
             <form onSubmit={handleAuditSubmit} className="d-flex flex-column gap-3">
               <div className="row g-3">
@@ -154,7 +155,7 @@ export function SiteModals() {
                     type="text"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
-                    placeholder="nexa.agency"
+                    placeholder="https://yourbrand.com"
                     className="form-control py-2 px-3 rounded-3"
                   />
                 </div>
@@ -168,10 +169,11 @@ export function SiteModals() {
                     onChange={(e) => setBudget(e.target.value)}
                     className="form-select py-2 px-3 rounded-3"
                   >
-                    <option value="$5k - $10k / mo">$5k - $10k / mo</option>
-                    <option value="$10k - $25k / mo">$10k - $25k / mo</option>
-                    <option value="$25k - $75k / mo">$25k - $75k / mo</option>
-                    <option value="$75k+ / mo">$75k+ / mo</option>
+                    {BUDGET_OPTIONS.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -182,10 +184,10 @@ export function SiteModals() {
                 </label>
                 <textarea
                   id="audit-message"
-                  rows={3}
+                  rows={2}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell us about your current acquisition channels, ROAS targets, or funnel bottlenecks..."
+                  placeholder="Tell us about your SEO, digital marketing, website/ecommerce build, or AI automation goals..."
                   className="form-control py-2 px-3 rounded-3"
                 />
               </div>
@@ -265,7 +267,10 @@ export function SiteModals() {
 
         {activeModal.type === 'article' && (
           <div>
-            <span className="category-tag mb-3">{activeModal.item.category}</span>
+            <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
+              <span className="category-tag">{activeModal.item.category}</span>
+              <span className="fz-font-label opacity-75">{activeModal.item.readTime}</span>
+            </div>
             <h3 className="h4 fw-700 mb-2">{activeModal.item.title}</h3>
             <p className="fz-font-md opacity-75 mb-4">
               By {activeModal.item.author} — {activeModal.item.date}
@@ -279,8 +284,13 @@ export function SiteModals() {
                 style={{ maxHeight: '260px', objectFit: 'cover' }}
               />
             </div>
-            <p className="fz-font-lg mb-3">{activeModal.item.excerpt}</p>
-            <p className="fz-font-label text-uppercase fw-700 mb-2">Key Takeaways</p>
+            <p className="fz-font-lg fw-500 mb-3">{activeModal.item.excerpt}</p>
+            {activeModal.item.fullContent.map((para) => (
+              <p key={para} className="fz-font-md opacity-90 mb-3" style={{ lineHeight: 1.65 }}>
+                {para}
+              </p>
+            ))}
+            <p className="fz-font-label text-uppercase fw-700 mb-2 mt-4">Key Takeaways</p>
             <ul className="ps-3 mb-4">
               {activeModal.item.keyTakeaways.map((point) => (
                 <li key={point} className="mb-2">
@@ -288,10 +298,17 @@ export function SiteModals() {
                 </li>
               ))}
             </ul>
+            <div className="d-flex flex-wrap gap-2 mb-4">
+              {activeModal.item.tags.map((tag) => (
+                <span key={tag} className="category-tag">
+                  {tag}
+                </span>
+              ))}
+            </div>
             <button
               type="button"
               className="at-btn border-0"
-              onClick={() => setActiveModal({ type: 'audit', source: `Article: ${activeModal.item.title}` })}
+              onClick={() => setActiveModal({ type: 'audit', source: `Blog: ${activeModal.item.title}` })}
             >
               <span>
                 <span className="text-1">Discuss This Strategy</span>

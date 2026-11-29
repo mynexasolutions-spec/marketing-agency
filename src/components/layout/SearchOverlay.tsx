@@ -3,8 +3,10 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
+  BLOG_ARTICLES,
   CASE_STUDIES,
-  JOURNAL_ARTICLES,
+  CITY_HUBS,
+  EXPANDED_SERVICE_TRACKS,
   POPULAR_SEARCHES,
   SERVICES,
   TEAM_MEMBERS,
@@ -14,14 +16,14 @@ import { ArrowRightDoubleIcon } from '@/components/icons/OrisaIcons';
 
 interface SearchResult {
   id: string;
-  kind: 'Service' | 'Case Study' | 'Article' | 'Team';
+  kind: 'Service' | 'Solution' | 'Location' | 'Case Study' | 'Blog' | 'Team';
   title: string;
   subtitle: string;
   onSelect: () => void;
 }
 
 export function SearchOverlay() {
-  const { isSearchOpen, setSearchOpen, scrollToSection, setActiveModal } = useSite();
+  const { isSearchOpen, setSearchOpen, navigateTo, setActiveModal } = useSite();
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -47,7 +49,41 @@ export function SearchOverlay() {
       subtitle: s.headline,
       onSelect: () => {
         setSearchOpen(false);
-        scrollToSection('services');
+        navigateTo(`/services#${s.id}`);
+      },
+    }));
+
+    const trackHits: SearchResult[] = EXPANDED_SERVICE_TRACKS.filter(
+      (t) =>
+        t.title.toLowerCase().includes(q) ||
+        t.summary.toLowerCase().includes(q) ||
+        t.highlights.some((h) => h.toLowerCase().includes(q)) ||
+        t.targetAudiences.some((a) => a.toLowerCase().includes(q)),
+    ).map((t) => ({
+      id: `track-${t.id}`,
+      kind: 'Solution',
+      title: t.title,
+      subtitle: t.badge,
+      onSelect: () => {
+        setSearchOpen(false);
+        navigateTo(`/services#${t.id}`);
+      },
+    }));
+
+    const cityHits: SearchResult[] = CITY_HUBS.filter(
+      (c) =>
+        c.city.toLowerCase().includes(q) ||
+        c.headline.toLowerCase().includes(q) ||
+        c.description.toLowerCase().includes(q) ||
+        c.keywords.some((k) => k.toLowerCase().includes(q)),
+    ).map((c) => ({
+      id: `city-${c.id}`,
+      kind: 'Location',
+      title: `${c.city} — ${c.regionLabel}`,
+      subtitle: c.headline,
+      onSelect: () => {
+        setSearchOpen(false);
+        navigateTo('/services');
       },
     }));
 
@@ -68,14 +104,15 @@ export function SearchOverlay() {
       },
     }));
 
-    const articleHits: SearchResult[] = JOURNAL_ARTICLES.filter(
+    const articleHits: SearchResult[] = BLOG_ARTICLES.filter(
       (a) =>
         a.title.toLowerCase().includes(q) ||
         a.category.toLowerCase().includes(q) ||
-        a.author.toLowerCase().includes(q),
+        a.author.toLowerCase().includes(q) ||
+        a.tags.some((t) => t.toLowerCase().includes(q)),
     ).map((a) => ({
       id: `article-${a.id}`,
-      kind: 'Article',
+      kind: 'Blog',
       title: a.title,
       subtitle: `By ${a.author} · ${a.date}`,
       onSelect: () => {
@@ -97,8 +134,8 @@ export function SearchOverlay() {
       },
     }));
 
-    return [...serviceHits, ...caseHits, ...articleHits, ...teamHits];
-  }, [query, scrollToSection, setActiveModal, setSearchOpen]);
+    return [...trackHits, ...cityHits, ...serviceHits, ...caseHits, ...articleHits, ...teamHits];
+  }, [navigateTo, query, setActiveModal, setSearchOpen]);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -106,7 +143,7 @@ export function SearchOverlay() {
       results[0].onSelect();
     } else if (query.trim()) {
       setSearchOpen(false);
-      scrollToSection('services');
+      navigateTo('/services');
     }
   };
 
@@ -123,15 +160,16 @@ export function SearchOverlay() {
               <div className="at-search-top d-flex justify-content-between align-items-center">
                 <div className="at-header-logo at-search-logo">
                   <Link
-                    href="/#hero"
+                    href="/"
                     onClick={(e) => {
                       e.preventDefault();
                       setSearchOpen(false);
-                      scrollToSection('hero');
+                      navigateTo('/');
                     }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
+                      className="invert-0"
                       style={{ width: '30px' }}
                       src="/assets/imgs/template/logo/favicon.svg"
                       alt="Nexa"
@@ -161,7 +199,7 @@ export function SearchOverlay() {
                       type="text"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
-                      placeholder="Find what you need…"
+                      placeholder="Search services, Delhi, Noida, Mumbai, Aligarh, SEO, blog…"
                       aria-label="Search site content"
                       required
                     />
@@ -212,7 +250,7 @@ export function SearchOverlay() {
                   {POPULAR_SEARCHES.map((term) => (
                     <li key={term}>
                       <Link
-                        href="/#services"
+                        href="/services"
                         className="at-categories-item"
                         onClick={(e) => {
                           e.preventDefault();

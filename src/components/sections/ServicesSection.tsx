@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { SERVICES } from '@/data/marketing-data';
+import { EXPANDED_SERVICE_TRACKS, SERVICES } from '@/data/marketing-data';
 import { useSite } from '@/components/common/SiteProvider';
 import {
   ArrowRightDoubleIcon,
@@ -11,10 +11,10 @@ import {
 } from '@/components/icons/OrisaIcons';
 
 export function ServicesSection() {
-  const { scrollToSection } = useSite();
+  const { navigateTo, setActiveModal } = useSite();
 
   return (
-    <div id="services" className="sec-4-home-3 pt-120 overflow-hidden">
+    <section id="core-services" className="sec-4-home-3 orisa-services-section pt-60 pb-80 lg:px-10">
       <div className="container">
         <div className="row g-4 align-items-center justify-between">
           <div className="col-xxl-8 col-12">
@@ -27,40 +27,40 @@ export function ServicesSection() {
                 <ArrowRightDoubleIcon />
               </i>
             </span>
-            <h3 className="reveal-text mb-0">
+            <h2 className="h3 reveal-text mb-0">
               We create digital marketing strategies that attract customers, increase conversions, strengthen brands, and drive business growth.
-            </h3>
+            </h2>
           </div>
           <div className="col-xxl-4 col-12">
-            <div className="at-btn-group at_fade_anim" data-delay=".4" data-fade-from="bottom" data-ease="bounce">
+            <div className="at-btn-group at_fade_anim" data-delay=".2" data-fade-from="bottom" data-ease="bounce">
               <Link
                 className="at-btn-circle"
-                href="/#case-studies"
+                href="/work"
                 aria-label="View latest projects"
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollToSection('case-studies');
+                  navigateTo('/work');
                 }}
               >
                 <BtnCircleArrowIcon />
               </Link>
               <Link
                 className="at-btn z-index-1"
-                href="/#case-studies"
+                href="/work"
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollToSection('case-studies');
+                  navigateTo('/work');
                 }}
               >
                 View latest projects
               </Link>
               <Link
                 className="at-btn-circle"
-                href="/#case-studies"
+                href="/work"
                 aria-label="View latest projects"
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollToSection('case-studies');
+                  navigateTo('/work');
                 }}
               >
                 <BtnCircleArrowIcon />
@@ -70,8 +70,9 @@ export function ServicesSection() {
         </div>
       </div>
 
-      <div className="container section-fix pt-100">
-        <div className="row g-4">
+      {/* Original GSAP .section-fix pinned stacking cards */}
+      <div className="container section-fix pt-40 mt-2 mt-lg-4">
+        <div className="row g-4 g-lg-5 align-items-start">
           <div className="col-xxl-4 col-lg-4 h-100">
             <ul className="list-unstyled navigation-sec4home3 navigation-active-item section-title-pin h-100">
               {SERVICES.map((service) => (
@@ -91,36 +92,38 @@ export function ServicesSection() {
                 </li>
               ))}
             </ul>
-            <div className="row p-relative z-n1 pt-250 d-none d-lg-block">
+            <div className="row p-relative z-n1 pt-80 d-none d-lg-block">
               <div className="col-lg-2 offset-lg-7">
                 <IsometricShapesIcon />
               </div>
             </div>
           </div>
 
-          <div className="col-lg-7 offset-xxl-1 p-relative">
+          <div className="col-xxl-7 col-lg-8 offset-xxl-1 p-relative">
             <div className="scroll-section vertical-section section">
               <div className="wrapper">
                 <div role="list" className="list">
                   {SERVICES.map((service) => (
-                    <div key={service.id} className="item">
-                      <div className="container bg-[#F0460E] rounded-4">
-                        <div className="row align-items-center py-3 g-3 g-md-4">
-                          <div className="col-lg-6 col-md-6 col-12 h-100">
-                            <div className="d-flex flex-column p-xxl-5 p-4 pb-2 pb-md-4 justify-content-between h-100 service-card-content">
-                              <div className="icon pb-20">
+                    <div key={service.id} id={service.id} className="item">
+                      <div className="container bg-[#F0460E] rounded-[12px] h-100">
+                        <div className="row align-items-center py-2 py-md-3 g-3 g-md-4 h-100">
+                          <div className="col-lg-6 col-md-6 col-12">
+                            <div className="d-flex flex-column p-3 p-md-4 justify-content-between service-card-content">
+                              <div className="icon pb-10">
                                 <ServiceIcon iconKey={service.iconKey} />
                               </div>
-                              <span className="fz-font-3xl fw-550 mb-4 text-scale-anim">{service.headline}</span>
-                              <ul className="ps-3 neutral-950 mb-0 mb-md-3">
+                              <span className="fz-font-3xl fw-600 mb-3 text-scale-anim text-white">
+                                {service.headline}
+                              </span>
+                              <ul className="ps-3 text-white mb-0">
                                 {service.bullets.map((bullet) => (
-                                  <li key={bullet} className='bulltes_point'>{bullet}</li>
+                                  <li key={bullet} className="bulltes_point text-white">{bullet}</li>
                                 ))}
                               </ul>
                             </div>
                           </div>
                           <div className="col-lg-6 col-md-6 col-12">
-                            <div className="px-4 pb-4 p-md-4 ps-md-0 pe-lg-4">
+                            <div className="px-3 pb-3 p-md-3 ps-md-0 pe-lg-4">
                               <div className="service-card-media rounded-3 overflow-hidden">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img className="service-card-img" src={service.image} alt={service.imageAlt} />
@@ -137,6 +140,86 @@ export function ServicesSection() {
           </div>
         </div>
       </div>
-    </div>
+
+      {/* Expanded Specialized Solutions: Digital Marketing, Web & Ecommerce, SEO, Software & AI Automation */}
+      <div className="container pt-30">
+        <div className="row g-4 align-items-end mb-40">
+          <div className="col-lg-8">
+            <span className="fz-font-label text-uppercase fw-600 theme-primary d-block mb-2">
+              Full-Stack Growth &amp; Engineering
+            </span>
+            <h2 className="h3 fw-600 mb-0 reveal-text">
+              Specialized Digital Marketing, Web Development, SEO &amp; AI Automation Solutions
+            </h2>
+          </div>
+          <div className="col-lg-4">
+            <p className="fz-font-md neutral-500 mb-0">
+              Built specifically for startups, ecommerce stores, local businesses, and scaling enterprises across Delhi, Noida, Mumbai, and Aligarh.
+            </p>
+          </div>
+        </div>
+
+        <div className="row g-4">
+          {EXPANDED_SERVICE_TRACKS.map((track, idx) => (
+            <div
+              key={track.id}
+              id={track.id}
+              className="col-lg-6 col-12 at_fade_anim"
+              data-delay={String(0.1 + idx * 0.08)}
+              data-fade-from="bottom"
+            >
+              <article className="bg-neutral-50 border-100 rounded-4 p-4 p-md-5 h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
+                    <span className="category-tag">{track.badge}</span>
+                  </div>
+                  <h3 className="h4 fw-600 mb-3">{track.title}</h3>
+                  <p className="fz-font-md neutral-500 mb-4" style={{ lineHeight: 1.65 }}>
+                    {track.summary}
+                  </p>
+
+                  <p className="fz-font-label text-uppercase fw-700 neutral-900 mb-2">
+                    What Is Included
+                  </p>
+                  <ul className="list-unstyled d-flex flex-column gap-2 mb-4">
+                    {track.highlights.map((item) => (
+                      <li key={item} className="d-flex align-items-start gap-2 fz-font-md neutral-800">
+                        <span className="theme-primary fw-700" aria-hidden="true">✓</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-3 border-top border-dark/10">
+                  <div className="d-flex flex-wrap gap-2 mb-3">
+                    {track.targetAudiences.map((aud) => (
+                      <span key={aud} className="orisa-pill-link">
+                        {aud}
+                      </span>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    className="at-btn border-0"
+                    onClick={() =>
+                      setActiveModal({
+                        type: 'audit',
+                        source: `Track: ${track.title}`,
+                      })
+                    }
+                  >
+                    <span>
+                      <span className="text-1">Get Custom Proposal</span>
+                      <span className="text-2">Get Custom Proposal</span>
+                    </span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

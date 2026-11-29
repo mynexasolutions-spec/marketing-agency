@@ -1,27 +1,33 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { SplitText } from 'gsap/SplitText';
+import imagesLoaded from 'imagesloaded';
 
 export function ScrollAnimations() {
+  const pathname = usePathname();
+
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin, SplitText);
 
+    let cancelled = false;
     const cleanups: Array<() => void> = [];
 
     const ctx = gsap.context(() => {
       // 1. ScrollSmoother
       const smoothWrapper = document.getElementById('smooth-wrapper');
       const smoothContent = document.getElementById('smooth-content');
+      let smoother: ScrollSmoother | undefined;
       if (smoothWrapper && smoothContent) {
-        ScrollSmoother.create({
-          smooth: 1.35,
+        smoother = ScrollSmoother.create({
+          smooth: 1.05,
           effects: true,
-          smoothTouch: 0.15,
+          smoothTouch: 0,
           ignoreMobileResize: true,
         });
       }
@@ -40,34 +46,29 @@ export function ScrollAnimations() {
         splitInstances.push(split);
 
         if (split.chars && split.chars.length > 0) {
-          const isHeroReveal = Boolean(el.closest('.sec-1-home-3'));
-          gsap.set(split.chars, { opacity: 0.25, x: 0 });
-          if (isHeroReveal) {
+          const isTopHero = Boolean(el.closest('.sec-1-home-3, .orisa-page-hero'));
+          gsap.set(split.chars, { opacity: 0.3, x: 0 });
+          if (isTopHero) {
             gsap.to(split.chars, {
               opacity: 1,
               x: 0,
-              duration: 0.6,
-              stagger: 0.018,
+              duration: 0.55,
+              stagger: 0.015,
               ease: 'power2.out',
-              scrollTrigger: {
-                trigger: el,
-                start: 'top 95%',
-                toggleActions: 'play none none none',
-              },
             });
           } else {
             gsap.to(split.chars, {
               scrollTrigger: {
                 trigger: el,
-                start: 'top 85%',
-                end: 'top 25%',
-                scrub: 1,
+                start: 'top 90%',
+                end: 'top 35%',
+                scrub: 0.8,
               },
               x: 0,
               y: 0,
               opacity: 1,
-              duration: 0.7,
-              stagger: 0.2,
+              duration: 0.65,
+              stagger: 0.16,
             });
           }
         }
@@ -79,15 +80,15 @@ export function ScrollAnimations() {
 
       // 3. Fade animations (.at_fade_anim)
       gsap.utils.toArray<HTMLElement>('.at_fade_anim').forEach((item) => {
-        const fadeOffset = parseFloat(item.getAttribute('data-fade-offset') ?? '') || 20;
-        const durationVal = parseFloat(item.getAttribute('data-duration') ?? '') || 0.75;
+        const fadeOffset = parseFloat(item.getAttribute('data-fade-offset') ?? '') || 18;
+        const durationVal = parseFloat(item.getAttribute('data-duration') ?? '') || 0.7;
         const fadeDir = item.getAttribute('data-fade-from') || 'bottom';
         const onScrollAttr = item.getAttribute('data-on-scroll');
         const onScrollVal = onScrollAttr === null ? 1 : parseInt(onScrollAttr, 10);
         const parsedDelay = parseFloat(item.getAttribute('data-delay') ?? '');
-        const delayVal = Number.isNaN(parsedDelay) ? 0.15 : parsedDelay;
+        const delayVal = Number.isNaN(parsedDelay) ? 0.1 : Math.min(parsedDelay, 0.35);
         const easeVal = item.getAttribute('data-ease') || 'power2.out';
-        const startVal = item.getAttribute('data-start') || '85%';
+        const startVal = item.getAttribute('data-start') || '95%';
 
         const fromVars: gsap.TweenVars = {
           opacity: 0,
@@ -119,13 +120,13 @@ export function ScrollAnimations() {
           .timeline({
             scrollTrigger: {
               trigger: triggerWrap,
-              start: 'top 100%',
+              start: 'top 96%',
             },
           })
           .from(el, {
-            duration: 2,
+            duration: 1.5,
             autoAlpha: 0,
-            scale: 1.2,
+            scale: 1.15,
             ease: 'power2.out',
             clearProps: 'all',
           });
@@ -288,48 +289,93 @@ export function ScrollAnimations() {
         }
       });
 
-      // 8. Pinned stacking card sections (.section-fix)
-      const buildSectionFixStack = (sectionFix: HTMLElement) => {
+      // 8. Pinned stacking card sections (.section-fix) — Desktop, Tablet & Mobile GSAP stack
+      const buildSectionFixStack = (sectionFix: HTMLElement, isMobile = false) => {
         const sectionTitlePin = sectionFix.querySelector('.section-title-pin');
         const scrollSectionEl = sectionFix.querySelector('.scroll-section.vertical-section');
         if (!scrollSectionEl || !sectionTitlePin) return;
         const wrapper = scrollSectionEl.querySelector('.wrapper');
         if (!wrapper) return;
+        const listEl = wrapper.querySelector<HTMLElement>('.list');
         const items = wrapper.querySelectorAll<HTMLElement>('.item');
         if (!items.length) return;
+
+        const syncStackHeights = () => {
+          items.forEach((el) => {
+            el.style.minHeight = '';
+            el.style.height = '';
+          });
+          if (listEl) listEl.style.minHeight = '';
+
+          let maxCardHeight = 0;
+          items.forEach((el) => {
+            const innerCard = el.firstElementChild as HTMLElement | null;
+            const prevHeight = innerCard ? innerCard.style.height : '';
+            if (innerCard) innerCard.style.height = 'auto';
+            const measured = innerCard ? innerCard.scrollHeight : el.scrollHeight;
+            if (innerCard) innerCard.style.height = prevHeight;
+            if (measured > maxCardHeight) maxCardHeight = measured;
+          });
+
+          if (maxCardHeight > 0) {
+            items.forEach((el) => {
+              el.style.minHeight = `${maxCardHeight}px`;
+              el.style.height = `${maxCardHeight}px`;
+            });
+            if (listEl) {
+              listEl.style.minHeight = `${maxCardHeight}px`;
+            }
+          }
+        };
+
+        syncStackHeights();
 
         items.forEach((item, index) => {
           gsap.set(item, { zIndex: index + 1 });
           if (index !== 0) gsap.set(item, { yPercent: 100 });
         });
 
-        const scrollDistance = items.length * 50;
-        const navList = sectionFix.querySelector('.navigation-active-item');
+        const scrollDistance = items.length * (isMobile ? 42 : 48);
+        const navList = sectionFix.querySelector<HTMLElement>('.navigation-active-item');
         const navItems = navList ? navList.querySelectorAll<HTMLElement>('li .item') : [];
 
-        items.forEach((el, i) => el.classList.toggle('active', i === 0));
-        navItems.forEach((el, i) => el.classList.toggle('active', i === 0));
+        const syncActiveState = (index: number) => {
+          items.forEach((el, i) => el.classList.toggle('active', i === index));
+          navItems.forEach((el, i) => el.classList.toggle('active', i === index));
+          if (isMobile && navList && navItems[index]) {
+            const activePill = navItems[index].closest('li') as HTMLElement | null;
+            if (activePill && navList.scrollWidth > navList.clientWidth) {
+              const targetLeft =
+                activePill.offsetLeft - navList.clientWidth / 2 + activePill.offsetWidth / 2;
+              navList.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+            }
+          }
+        };
+
+        syncActiveState(0);
 
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionFix,
             pin: true,
+            pinSpacing: true,
+            anticipatePin: 1,
             start: 'top top',
             end: () => `+=${scrollDistance}%`,
-            scrub: 1,
+            scrub: isMobile ? 0.5 : 0.65,
             invalidateOnRefresh: true,
+            onRefreshInit: syncStackHeights,
             onUpdate: (self) => {
               const progress = Math.min(Math.max(self.progress, 0), 0.9999);
               const index = Math.min(Math.floor(progress * items.length), items.length - 1);
-              items.forEach((el, i) => el.classList.toggle('active', i === index));
-              navItems.forEach((el, i) => el.classList.toggle('active', i === index));
+              syncActiveState(index);
             },
           },
           defaults: { ease: 'none', duration: 1 },
         });
 
         items.forEach((item, index) => {
-          tl.to(item, { scale: 0.9 });
+          tl.to(item, { scale: 0.92 });
           if (items[index + 1]) {
             tl.to(items[index + 1], { yPercent: 0 }, '<');
           }
@@ -341,11 +387,11 @@ export function ScrollAnimations() {
             e.preventDefault();
             if (!tl.scrollTrigger) return;
             const st = tl.scrollTrigger;
-            const targetProgress = (idx + 0.1) / items.length;
+            const targetProgress = (idx + 0.12) / items.length;
             const targetScroll = st.start + (st.end - st.start) * targetProgress;
-            const smoother = ScrollSmoother.get();
-            if (smoother) {
-              smoother.scrollTo(targetScroll, true);
+            const curSmoother = ScrollSmoother.get();
+            if (curSmoother) {
+              curSmoother.scrollTo(targetScroll, true);
             } else {
               window.scrollTo({ top: targetScroll, behavior: 'smooth' });
             }
@@ -361,36 +407,49 @@ export function ScrollAnimations() {
           if (isActive && tl.scrollTrigger) {
             const progress = Math.min(Math.max(tl.scrollTrigger.progress, 0), 0.9999);
             const index = Math.min(Math.floor(progress * items.length), items.length - 1);
-            items.forEach((el, i) => el.classList.toggle('active', i === index));
-            navItems.forEach((el, i) => el.classList.toggle('active', i === index));
+            syncActiveState(index);
           }
         };
 
         ScrollTrigger.addEventListener('scrollEnd', updateActiveByProgress);
-        cleanups.push(() => {
+        return () => {
           clickHandlers.forEach((fn) => fn());
           ScrollTrigger.removeEventListener('scrollEnd', updateActiveByProgress);
-        });
+          if (listEl) listEl.style.minHeight = '';
+          gsap.set(items, { clearProps: 'transform,zIndex,minHeight,height' });
+        };
       };
 
       const sectionFixList = document.querySelectorAll<HTMLElement>('.section-fix');
       if (sectionFixList.length) {
         const mm = gsap.matchMedia();
         mm.add('(min-width: 992px)', () => {
-          const innerCtx = gsap.context(() => {
-            sectionFixList.forEach((sf) => buildSectionFixStack(sf));
-          });
-          return () => innerCtx.revert();
-        });
-        mm.add('(max-width: 991px)', () => {
+          const subCleanups: Array<() => void> = [];
           const innerCtx = gsap.context(() => {
             sectionFixList.forEach((sf) => {
-              if (sf.classList.contains('sec-6-home-11__layout')) return;
-              buildSectionFixStack(sf);
+              const fn = buildSectionFixStack(sf, false);
+              if (fn) subCleanups.push(fn);
             });
           });
-          return () => innerCtx.revert();
+          return () => {
+            subCleanups.forEach((fn) => fn());
+            innerCtx.revert();
+          };
         });
+        mm.add('(max-width: 991.98px)', () => {
+          const subCleanups: Array<() => void> = [];
+          const innerCtx = gsap.context(() => {
+            sectionFixList.forEach((sf) => {
+              const fn = buildSectionFixStack(sf, true);
+              if (fn) subCleanups.push(fn);
+            });
+          });
+          return () => {
+            subCleanups.forEach((fn) => fn());
+            innerCtx.revert();
+          };
+        });
+        cleanups.push(() => mm.revert());
       }
 
       // 9. Carousel Ticker (.carouselTicker-right / .carouselTicker-left)
@@ -481,30 +540,84 @@ export function ScrollAnimations() {
       });
 
       document.querySelectorAll<HTMLElement>('.scroll-move-right').forEach((el) => {
-        gsap.to(el, {
-          x: 500,
-          duration: 1.5,
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 30%',
-            scrub: 2,
+        gsap.fromTo(
+          el,
+          { x: -80 },
+          {
+            x: 180,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.5,
+            },
           },
-        });
+        );
       });
 
-      // Refresh ScrollTrigger after fonts finish loading
+      // Scroll to hash or top cleanly once all ScrollTriggers exist
+      const rawHash = window.location.hash.replace(/^#/, '');
+      if (rawHash) {
+        const hashRaf = requestAnimationFrame(() => {
+          if (cancelled) return;
+          ScrollTrigger.refresh();
+          const target = document.getElementById(rawHash);
+          if (target) {
+            if (smoother) {
+              smoother.scrollTo(target, true, 'top top');
+            } else {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        });
+        cleanups.push(() => cancelAnimationFrame(hashRaf));
+      } else if (smoother) {
+        smoother.scrollTop(0);
+      } else {
+        window.scrollTo(0, 0);
+      }
+
+      // Refresh ScrollTrigger when images, fonts, or dynamic filter layouts settle
+      if (smoothContent) {
+        imagesLoaded(smoothContent, () => {
+          if (!cancelled) ScrollTrigger.refresh();
+        });
+
+        if (typeof ResizeObserver !== 'undefined') {
+          let resizeRaf = 0;
+          const ro = new ResizeObserver(() => {
+            cancelAnimationFrame(resizeRaf);
+            resizeRaf = requestAnimationFrame(() => {
+              if (!cancelled) ScrollTrigger.refresh();
+            });
+          });
+          ro.observe(smoothContent);
+          cleanups.push(() => {
+            cancelAnimationFrame(resizeRaf);
+            ro.disconnect();
+          });
+        }
+      }
+
+      const refreshTimer = window.setTimeout(() => {
+        if (!cancelled) ScrollTrigger.refresh();
+      }, 150);
+      cleanups.push(() => window.clearTimeout(refreshTimer));
+
       if (document.fonts && document.fonts.ready) {
         void document.fonts.ready.then(() => {
-          ScrollTrigger.refresh();
+          if (!cancelled) ScrollTrigger.refresh();
         });
       }
     });
 
     return () => {
+      cancelled = true;
       cleanups.forEach((fn) => fn());
       ctx.revert();
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

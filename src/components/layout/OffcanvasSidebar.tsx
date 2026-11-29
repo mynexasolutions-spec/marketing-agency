@@ -7,7 +7,7 @@ import { useSite } from '@/components/common/SiteProvider';
 import { SocialIconsList } from '@/components/icons/OrisaIcons';
 
 export function OffcanvasSidebar() {
-  const { isSidebarOpen, setSidebarOpen, scrollToSection, handleNavAction } = useSite();
+  const { isSidebarOpen, setSidebarOpen, navigateTo, handleNavAction } = useSite();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
 
   const toggleSubmenu = (label: string) => {
@@ -21,15 +21,16 @@ export function OffcanvasSidebar() {
           <div className="at-offcanvas-top d-flex align-items-center justify-content-between">
             <div className="at-offcanvas-logo">
               <Link
-                href="/#hero"
+                href="/"
                 onClick={(e) => {
                   e.preventDefault();
                   setSidebarOpen(false);
-                  scrollToSection('hero');
+                  navigateTo('/');
                 }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
+                  className="invert-0"
                   style={{ width: '30px' }}
                   src="/assets/imgs/template/logo/favicon.svg"
                   alt="Nexa"
@@ -53,14 +54,14 @@ export function OffcanvasSidebar() {
           </div>
 
           <div className="at-offcanvas-content d-none d-xl-block">
-            <h3 className="at-offcanvas-title">Howdy!</h3>
+            <h3 className="at-offcanvas-title">Hello !</h3>
             <p className="fz-font-lg">
-              We blend strategy, creativity, and technology to help brands grow, connect, and stand out in an ever-evolving digital world.
+              We blend digital marketing, SEO, web engineering, and AI automation to help brands grow across Delhi, Noida, Mumbai, Aligarh, and worldwide.
             </p>
           </div>
 
           <div className="at-offcanvas-menu d-xl-none pb-50">
-            <nav>
+            <nav aria-label="Mobile navigation">
               <ul>
                 {HEADER_MENU_ITEMS.map((menu) => {
                   const isActive = openMenu === menu.label;
@@ -70,20 +71,16 @@ export function OffcanvasSidebar() {
                   const hasChildren = flatItems.length > 0;
                   return (
                     <li key={menu.label} className={`${hasChildren ? 'has-dropdown' : ''}${isActive ? ' active' : ''}`}>
-                      <a
+                      <Link
                         href={menu.href}
                         onClick={(e) => {
                           e.preventDefault();
-                          if (hasChildren) {
-                            toggleSubmenu(menu.label);
-                          } else {
-                            setSidebarOpen(false);
-                            scrollToSection(menu.href.replace('/#', ''));
-                          }
+                          setSidebarOpen(false);
+                          navigateTo(menu.href);
                         }}
                       >
                         {menu.label}
-                      </a>
+                      </Link>
                       {hasChildren && (
                         <>
                           <ul
@@ -92,7 +89,7 @@ export function OffcanvasSidebar() {
                           >
                             {flatItems.map((item, idx) => (
                               <li key={`${menu.label}-${item.label}-${idx}`}>
-                                <a
+                                <Link
                                   href={item.href}
                                   onClick={(e) => {
                                     e.preventDefault();
@@ -100,7 +97,7 @@ export function OffcanvasSidebar() {
                                   }}
                                 >
                                   {item.label}
-                                </a>
+                                </Link>
                               </li>
                             ))}
                           </ul>
@@ -148,11 +145,11 @@ export function OffcanvasSidebar() {
               <li>
                 <Link
                   className="fz-font-lg"
-                  href="/#contact"
+                  href="/contact"
                   onClick={(e) => {
                     e.preventDefault();
                     setSidebarOpen(false);
-                    scrollToSection('contact');
+                    navigateTo('/contact');
                   }}
                 >
                   245 Fifth Avenue, Suite 1800 <br />

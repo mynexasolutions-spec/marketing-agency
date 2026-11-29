@@ -23,6 +23,8 @@ import { Footer } from '@/components/layout/Footer';
 import { BackToTop } from '@/components/layout/BackToTop';
 import { SiteModals } from '@/components/modals/SiteModals';
 
+import { ALL_CITY_SEO_KEYWORDS, DEFAULT_OG_IMAGE, SITE_URL } from '@/lib/seo';
+
 const dmSans = DM_Sans({
   subsets: ['latin'],
   axes: ['opsz'],
@@ -30,16 +32,14 @@ const dmSans = DM_Sans({
   display: 'swap',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://nexa.agency';
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Nexa — Performance Marketing Agency',
+    default: 'Nexa — Digital Marketing, SEO, Website & AI Automation Agency',
     template: '%s | Nexa',
   },
   description:
-    'Nexa — Performance Marketing Agency. We help ambitious brands acquire customers, increase conversions, and scale revenue through data-driven marketing strategies.',
+    'Nexa is a performance marketing, local & technical SEO, custom website & ecommerce development, and AI automation agency serving Delhi, Noida, Mumbai, Aligarh, and global growth brands.',
   keywords: [
     'Performance Marketing Agency',
     'Paid Media',
@@ -47,30 +47,34 @@ export const metadata: Metadata = {
     'Conversion Rate Optimization',
     'Marketing Automation',
     'Analytics & Attribution',
+    'Website Development',
+    'Ecommerce Development',
+    'AI Automation',
+    ...ALL_CITY_SEO_KEYWORDS,
   ],
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: siteUrl,
+    locale: 'en_IN',
+    url: SITE_URL,
     siteName: 'Nexa',
-    title: 'Nexa — Performance Marketing Agency',
+    title: 'Nexa — Digital Marketing, SEO, Website & AI Automation Agency',
     description:
-      'Data-driven paid acquisition, SEO, CRO, and revenue attribution for ambitious growth brands.',
+      'Data-driven digital marketing, SEO, custom website & ecommerce development, and AI automation for startups and small businesses.',
     images: [
       {
-        url: '/assets/imgs/pages/Polished_Marketing_Analytics_Dashboard.png',
+        url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: 'Nexa Performance Marketing Agency',
+        alt: 'Nexa Performance Marketing & Digital Engineering Agency',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nexa — Performance Marketing Agency',
+    title: 'Nexa — Digital Marketing, SEO, Website & AI Automation Agency',
     description:
-      'Data-driven paid acquisition, SEO, CRO, and revenue attribution for ambitious growth brands.',
-    images: ['/assets/imgs/pages/Polished_Marketing_Analytics_Dashboard.png'],
+      'Data-driven digital marketing, SEO, custom website & ecommerce development, and AI automation for startups and small businesses.',
+    images: [DEFAULT_OG_IMAGE],
   },
   robots: {
     index: true,

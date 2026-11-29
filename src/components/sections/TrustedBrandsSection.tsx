@@ -4,7 +4,7 @@ import { OdometerNumber } from '@/components/common/OdometerNumber';
 
 export function TrustedBrandsSection() {
   return (
-    <div id="brands" className="sec-3-home-3 pt-130 pb-130 bg-neutral-50">
+    <section id="brands" className="sec-3-home-3 pt-80 pb-80 bg-neutral-50 lg:px-10">
       <div className="container">
         <div className="row g-xxl-5 g-4">
           <div className="col-3xl-6 col-xxl-5 col-lg-3 col-12">
@@ -104,6 +104,6 @@ export function TrustedBrandsSection() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

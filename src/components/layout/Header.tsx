@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { HEADER_MENU_ITEMS } from '@/data/marketing-data';
 import { useSite } from '@/components/common/SiteProvider';
 import {
@@ -11,13 +12,14 @@ import {
 } from '@/components/icons/OrisaIcons';
 
 export function Header() {
+  const pathname = usePathname();
   const {
     setSearchOpen,
     setSidebarOpen,
     isFullMenuOpen,
     setFullMenuOpen,
     setActiveModal,
-    scrollToSection,
+    navigateTo,
     handleNavAction,
   } = useSite();
 
@@ -36,42 +38,48 @@ export function Header() {
     <header>
       <div className="at-header-area at-header-spacing header-transparent">
         <div className="container">
-          <div className="row align-items-center">
+          <div className="row align-items-center sm:px-8">
             <div className="col-xl-2 col-5">
               <div className="at-header-logo">
                 <Link
-                  href="/#hero"
+                  href="/"
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToSection('hero');
+                    navigateTo('/');
                   }}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    style={{ width: '30px' }}
+                    className="invert-0"
+                    style={{ width: '40px' }}
                     src="/assets/imgs/template/logo/favicon.svg"
                     alt="Nexa"
                   />
-                  <p className="h6 fw-700 fz-24 mb-0">Nexa</p>
+                  <p className="h6 fw-700 fz-25 mb-0 ml-2">Nexa</p>
                 </Link>
               </div>
             </div>
 
             <div className="col-xl-6 me-auto d-none d-xl-block">
               <div className="at-main-menu d-inline-flex justify-content-center">
-                <nav className="at-mobile-menu-active">
+                <nav className="at-mobile-menu-active" aria-label="Primary navigation">
                   <ul>
                     {HEADER_MENU_ITEMS.map((menu) => {
                       const hasSubmenu = Boolean(
                         (menu.isMegaMenu && menu.columns?.length) || menu.items?.length,
                       );
+                      const isActive = pathname === menu.href;
                       return (
-                        <li key={menu.label} className={hasSubmenu ? 'has-dropdown' : ''}>
+                        <li
+                          key={menu.label}
+                          className={`${hasSubmenu ? 'has-dropdown' : ''}${isActive ? ' orisa-nav-active' : ''}`}
+                        >
                           <Link
                             href={menu.href}
+                            aria-current={isActive ? 'page' : undefined}
                             onClick={(e) => {
                               e.preventDefault();
-                              scrollToSection(menu.href.replace('/#', ''));
+                              navigateTo(menu.href);
                             }}
                           >
                             <span className="at-link-swap">
@@ -96,7 +104,7 @@ export function Header() {
                                       <ul>
                                         {col.items.map((item) => (
                                           <li key={`${col.title}-${item.label}`}>
-                                            <a
+                                            <Link
                                               href={item.href}
                                               onClick={(e) => {
                                                 e.preventDefault();
@@ -104,7 +112,7 @@ export function Header() {
                                               }}
                                             >
                                               {item.label}
-                                            </a>
+                                            </Link>
                                           </li>
                                         ))}
                                       </ul>
@@ -117,7 +125,7 @@ export function Header() {
                             <ul className="at-submenu submenu">
                               {menu.items.map((item) => (
                                 <li key={item.label}>
-                                  <a
+                                  <Link
                                     href={item.href}
                                     onClick={(e) => {
                                       e.preventDefault();
@@ -125,7 +133,7 @@ export function Header() {
                                     }}
                                   >
                                     {item.label}
-                                  </a>
+                                  </Link>
                                 </li>
                               ))}
                             </ul>

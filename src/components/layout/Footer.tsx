@@ -5,29 +5,32 @@ import { useSite } from '@/components/common/SiteProvider';
 import { IsometricShapesIcon, SocialIconsList } from '@/components/icons/OrisaIcons';
 
 export function Footer() {
-  const { scrollToSection, setActiveModal } = useSite();
+  const { navigateTo, setActiveModal } = useSite();
 
   return (
     <footer id="contact" className="orisa-footer-root">
-      <div className="at-footer-area mp-footer-style pt-120 pb-0 bg-neutral-950 changeless">
+      <div className="at-footer-area mp-footer-style pt-80 pb-0 bg-neutral-950 changeless">
         <div className="container">
           <div className="row g-4 g-lg-5 pb-45 align-items-start">
             <div className="col-lg-3 col-md-7 col-12">
               <div className="footer-3-logo orisa-footer-logo-wrap">
                 <h2 className="orisa-footer-brand mb-0 text-white fw-500">
                   <Link
-                    href="/#hero"
+                    href="/"
                     className="orisa-footer-brand-link"
                     onClick={(e) => {
                       e.preventDefault();
-                      scrollToSection('hero');
+                      navigateTo('/');
                     }}
                   >
                     Nexa<sup className="orisa-footer-reg fw-400">®</sup>
                   </Link>
                 </h2>
               </div>
-              <div className="alt-footer-social-item pt-4 pt-lg-5">
+              <p className="fz-font-md text-white opacity-75 mt-3 mb-0">
+                Performance Marketing, SEO, Web Engineering &amp; AI Business Automation.
+              </p>
+              <div className="alt-footer-social-item pt-4">
                 <SocialIconsList variant="footer" />
               </div>
             </div>
@@ -62,15 +65,15 @@ export function Footer() {
                   </a>
                 </p>
               </div>
-              <div className="d-flex flex-column gap-3 mt-4 mt-lg-5">
+              <div className="d-flex flex-column gap-2 mt-4 mt-lg-5">
                 <span className="d-block fz-font-label neutral-0 opacity-50 text-uppercase">OFFICE</span>
-                <p className="h6 text-white mb-2">
+                <p className="h6 text-white mb-1">
                   <Link
-                    href="/#growth-audit"
+                    href="/contact"
                     className="text-white text-decoration-none"
                     onClick={(e) => {
                       e.preventDefault();
-                      setActiveModal({ type: 'audit', source: 'Footer Office Address' });
+                      navigateTo('/contact');
                     }}
                   >
                     245 Fifth Avenue, Suite 1800 <br />
@@ -87,10 +90,10 @@ export function Footer() {
                   <ul>
                     <li className="mb-15">
                       <Link
-                        href="/#hero"
+                        href="/"
                         onClick={(e) => {
                           e.preventDefault();
-                          scrollToSection('hero');
+                          navigateTo('/');
                         }}
                       >
                         Home
@@ -98,10 +101,10 @@ export function Footer() {
                     </li>
                     <li className="mb-15">
                       <Link
-                        href="/#services"
+                        href="/services"
                         onClick={(e) => {
                           e.preventDefault();
-                          scrollToSection('services');
+                          navigateTo('/services');
                         }}
                       >
                         Services
@@ -109,10 +112,10 @@ export function Footer() {
                     </li>
                     <li className="mb-15">
                       <Link
-                        href="/#case-studies"
+                        href="/work"
                         onClick={(e) => {
                           e.preventDefault();
-                          scrollToSection('case-studies');
+                          navigateTo('/work');
                         }}
                       >
                         Work
@@ -120,10 +123,10 @@ export function Footer() {
                     </li>
                     <li className="mb-15">
                       <Link
-                        href="/#solutions"
+                        href="/about"
                         onClick={(e) => {
                           e.preventDefault();
-                          scrollToSection('solutions');
+                          navigateTo('/about');
                         }}
                       >
                         About
@@ -131,10 +134,10 @@ export function Footer() {
                     </li>
                     <li className="mb-15">
                       <Link
-                        href="/#contact"
+                        href="/contact"
                         onClick={(e) => {
                           e.preventDefault();
-                          setActiveModal({ type: 'audit', source: 'Footer Contact' });
+                          navigateTo('/contact');
                         }}
                       >
                         Contact
@@ -146,10 +149,10 @@ export function Footer() {
                   <ul>
                     <li className="mb-15">
                       <Link
-                        href="/#process"
+                        href="/about#process"
                         onClick={(e) => {
                           e.preventDefault();
-                          scrollToSection('process');
+                          navigateTo('/about#process');
                         }}
                       >
                         Process
@@ -157,10 +160,10 @@ export function Footer() {
                     </li>
                     <li className="mb-15">
                       <Link
-                        href="/#team"
+                        href="/about#team"
                         onClick={(e) => {
                           e.preventDefault();
-                          scrollToSection('team');
+                          navigateTo('/about#team');
                         }}
                       >
                         Team
@@ -168,29 +171,29 @@ export function Footer() {
                     </li>
                     <li className="mb-15">
                       <Link
-                        href="/#journal"
+                        href="/blog"
                         onClick={(e) => {
                           e.preventDefault();
-                          scrollToSection('journal');
+                          navigateTo('/blog');
                         }}
                       >
-                        Journal
+                        Blog
                       </Link>
                     </li>
                     <li className="mb-15">
                       <Link
-                        href="/#newsletter"
+                        href="/contact#faqs"
                         onClick={(e) => {
                           e.preventDefault();
-                          scrollToSection('newsletter');
+                          navigateTo('/contact#faqs');
                         }}
                       >
-                        Newsletter
+                        FAQs
                       </Link>
                     </li>
                     <li className="mb-15">
                       <Link
-                        href="/#growth-audit"
+                        href="/contact"
                         onClick={(e) => {
                           e.preventDefault();
                           setActiveModal({ type: 'audit', source: 'Footer Growth Audit' });
@@ -221,7 +224,7 @@ export function Footer() {
                       </li>
                       <li>
                         <Link
-                          href="/#contact"
+                          href="/contact"
                           className="fz-font-md neutral-0 opacity-50"
                           onClick={(e) => {
                             e.preventDefault();
@@ -233,7 +236,7 @@ export function Footer() {
                       </li>
                       <li>
                         <Link
-                          href="/#contact"
+                          href="/contact"
                           className="fz-font-md neutral-0 opacity-50"
                           onClick={(e) => {
                             e.preventDefault();
@@ -245,7 +248,7 @@ export function Footer() {
                       </li>
                       <li>
                         <Link
-                          href="/#contact"
+                          href="/contact"
                           className="fz-font-md neutral-0 opacity-50"
                           onClick={(e) => {
                             e.preventDefault();
@@ -258,7 +261,7 @@ export function Footer() {
                     </ul>
                   </div>
                   <h2 className="footer-3-connect-title orisa-footer-connect-title fw-900 text-white mb-0 text-scale-anim text-center py-4">
-                    {/* PURE PERFORMANCE */} NEXA SOLUTIONS
+                    NEXA SOLUTIONS
                   </h2>
                 </div>
               </div>

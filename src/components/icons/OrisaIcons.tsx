@@ -30,6 +30,19 @@ export function BtnCircleArrowIcon() {
   );
 }
 
+export function PersonAvatarIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="8.25" r="3.75" fill="currentColor" />
+      <path
+        d="M5 19.25C5 15.9363 8.13401 13.25 12 13.25C15.866 13.25 19 15.9363 19 19.25C19 19.8023 18.5523 20.25 18 20.25H6C5.44772 20.25 5 19.8023 5 19.25Z"
+        fill="currentColor"
+        fillOpacity="0.92"
+      />
+    </svg>
+  );
+}
+
 export function MegamenuArrowIcon() {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
@@ -228,7 +241,7 @@ export function SocialIconsList({
         {socials.map((item) => (
           <li key={item.name}>
             <a href={item.href} target="_blank" rel="noopener noreferrer">
-              <div className="d-flex align-items-center gap-2">
+              <div className="d-flex align-items-center gap-3">
                 <div className="icon-social">{item.icon}</div>
                 {item.name}
               </div>
@@ -246,7 +259,7 @@ export function SocialIconsList({
   }
 
   return (
-    <ul className="at-offcanvas-social__grid">
+    <ul className="at-offcanvas-social__grid gap-4">
       {socials.map((item) => (
         <li key={item.name}>
           <a

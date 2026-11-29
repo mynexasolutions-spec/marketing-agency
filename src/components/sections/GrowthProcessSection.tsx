@@ -3,13 +3,13 @@ import { ArrowRightDoubleIcon } from '@/components/icons/OrisaIcons';
 
 export function GrowthProcessSection() {
   return (
-    <div id="process" className="container-2200">
-      <div className="home-3-section-10 overflow-hidden bg-neutral-50 rounded-5 mx-lg-3 mx-2">
-        <div className="container section-fix pt-100 pb-100">
+    <section id="process" className="container-2200 pb-60 lg:px-4">
+      <div className="home-3-section-10 overflow-hidden bg-neutral-50 rounded-2 mx-lg-3 mx-2 lg:px-8">
+        <div className="container section-fix pt-60 pb-60">
           <div className="row">
             <div className="col-lg-5 h-100">
               <span className="at-btn common-black text-uppercase bg-transparent mb-10 rounded-0 p-0">
-                <span className="text-uppercase">
+                <span className="text-uppercase text-[#F0460E]">
                   <span className="text-1">Our Growth Process</span>
                   <span className="text-2">Our Growth Process</span>
                 </span>
@@ -17,9 +17,9 @@ export function GrowthProcessSection() {
                   <ArrowRightDoubleIcon />
                 </i>
               </span>
-              <h3 className="reveal-text mb-0">
-              We turn smart marketing strategies into measurable business growth.
-              </h3>
+              <h2 className="h3 reveal-text mb-0">
+                We turn smart marketing strategies into measurable business growth.
+              </h2>
               <ul className="list-unstyled navigation-section-10 navigation-active-item section-title-pin h-100 pt-50">
                 {GROWTH_PROCESS_STEPS.map((step) => (
                   <li key={step.number}>
@@ -50,7 +50,7 @@ export function GrowthProcessSection() {
                                 <div className="block-number icon-shape mb-20 size-50 bg-neutral-100 rounded-3">
                                   <span className="h6 number mb-0 fw-600 d-block">{step.number}</span>
                                 </div>
-                                <h4 className="h5 mb-4">{step.title}</h4>
+                                <h3 className="h5 mb-4">{step.title}</h3>
                                 <p className="mb-0 fz-font-xl">{step.description}</p>
                               </div>
                             </div>
@@ -65,6 +65,6 @@ export function GrowthProcessSection() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

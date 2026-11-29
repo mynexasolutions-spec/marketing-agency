@@ -8,7 +8,7 @@ export function TeamSection() {
   const { setActiveModal } = useSite();
 
   return (
-    <div id="team" className="home-3-section-9 p-relative">
+    <section id="team" className="home-3-section-9 p-relative lg:px-10">
       <div className="position-absolute w-100 h-100 d-grid top-0 md:grid-cols-7 gap-0 z-n1 opacity-10">
         <div className="position-relative h-100 overflow-hidden d-md-block border-dark/01">
           <div className="absolute bottom-0 left-0 right-0 border-white/10" />
@@ -34,7 +34,7 @@ export function TeamSection() {
         </div>
       </div>
 
-      <div className="pt-120 overflow-hidden">
+      <div className="pt-80 pb-40 overflow-hidden">
         <div className="container">
           <div className="row align-items-center">
             <div className="col-12">
@@ -150,6 +150,6 @@ export function TeamSection() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
